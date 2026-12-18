@@ -32,6 +32,7 @@ import time
 import urllib.parse
 import urllib.request
 import wave
+import weakref
 
 import gi
 try:
@@ -61,6 +62,8 @@ import market  # noqa: E402
 import gas_station  # noqa: E402
 import vape_shop  # noqa: E402
 import cafe_market  # noqa: E402
+import cleaning_jobs  # noqa: E402
+import shop_jobs  # noqa: E402
 import types  # noqa: E402
 
 try:
@@ -486,7 +489,7 @@ Alt+D/J/G/P/L/O/E/A/C/F/N/K/Y/W/V/R/Q/Z/I/U/B/M/S/T/H: Drive, Jobs, Garage, Plan
 Alt+1: Restaurants, Bars and Clubs.  Alt+2 or Alt+P: Airport, Plane, Train and Bus.  Alt+3: Music and Movies.
 
 Alt+4: Library.  Alt+5: Marina and Yacht Club.  Alt+6: Arcade.  Alt+7: Family.  Alt+8: Church.
-Alt+9: Mechanic.  Alt+0: Gym.  Alt+X: Kitchen.  Ctrl+O: Home Office and Work From Home.  Ctrl+E: Electric Vehicles and Marketplace.  Ctrl+G: Gas Station.  Ctrl+V: Vape Shop.
+Alt+9: Mechanic.  Alt+0: Gym.  Alt+X: Kitchen.  Ctrl+O: Home Office and Work From Home.  Ctrl+E: Electric Vehicles and Marketplace.  Ctrl+G: Gas Station.  Ctrl+V: Vape Shop.  Ctrl+U: Aqua Sona and Sona Cleaning Services.
 On the Drive tab: W walk out or in, I get in, N engine on or off, O get out, D drive there, A quick drive (your car always drives itself),
 K drive to work and H drive home, each with every step done for you.
 F2 or Ctrl+T: say the time on the game clock.  Ctrl+F: search for players on the Friends tab.
@@ -494,6 +497,13 @@ Ctrl+W: Work Day tab.  Ctrl+K: Children tab.  Ctrl+J: Coffee Shops.  Ctrl+B: Fle
 
 New in 2.28.1: no more freezing. After almost every action the game used to rebuild every list in the window, over 1,100 lines, and tell the screen reader about each one. That could freeze the game, most often in the Mall. Now only the lines that change are updated, so the game stays quick, and lists keep your place after you buy something.
 
+New in 2.29.5: no more crashes in the mall. Every sound effect used to stay in memory after it finished, keeping two open files. After about 500 sounds, such as a walk past the shop bells, the game ran out of open files and crashed. Finished sounds are now freed.
+
+New in 2.29.4: the Vape Shop tab has its own work section, Work at the Vape Shop. Get hired as a Vape Shop Sales Associate or Vape Shop Manager after a short interview, then press Work a shift: unlock the door, check IDs, help customers pick a vape and a flavor, ring up the sale, restock and count the register, one key press at a time with real sounds.
+New in 2.29.3: Aqua Sona is now a water filtration company, with three jobs: Remote Water System Technician, Water Filtration Installer and Water Filtration Service Technician. Work from home on the Home Office tab (Ctrl+O), or press Work from home on the Aqua Sona tab: answer customers' video calls, repair their systems remotely and help them set up new ones. Or work in person: press Work in person and the van takes you to the customer to install a system, change the filters and test the water, or drive to work from the Work Day tab for the in-person bonus. If you had a pool or spa job, you are now a Water Filtration Service Technician.
+New in 2.29.2: no more freezes when you walk through the stores and shops. Every shop you walked into started a new sound, each with its own connection to the computer's sound system, and hundreds piled up when you went through many shops quickly. Now at most 12 sounds play at once, the same sound is not started twice in a row, and changing departments no longer rings the shop bell twice.
+New in 2.29.1: jobs at the Vape Shop and the coffee shops. On the Jobs tab (Alt+J), choose Show jobs at Vape Shop and coffee shops: Vape Shop Sales Associate and Vape Shop Manager at The Vape Shop, and a job at every coffee shop: Coffee Shop Shift Leader and Coffee Shop Barista at Maple Ridge Coffee House, Coffee Roaster at Copper Kettle Roastery, Espresso Barista at Lighthouse Espresso Bar, Tea and Coffee Server at Blue Heron Tea and Coffee, Night Shift Barista at Night Owl Coffee and Bakery Cafe Baker at Sugar Pine Bakery Cafe. No degree needed. Pass the interview, then work shifts on the Work Day tab.
+New in 2.29.0: a new tab next to the Home Office, Aqua Sona and Sona Cleaning Services (Ctrl+U). Aqua Sona cleans pools and hot tubs, and Sona Cleaning Services cleans homes and offices. Choose one of five cleaning jobs and press Get hired for a short interview. Then press Work a cleaning shift: the work van picks you up, and you skim, scrub, sweep and vacuum one key press at a time, with real sounds. The cleaning jobs are on the Jobs tab and in the Home Office job search too.
 New in 2.28.2: Cook for Yourself and Your Family on the Kitchen tab (Alt+X). Inside at home, press Who is hungry: you, your spouse or one of your children asks for something. Press Make it to buy the groceries, cook it with a key press for each step, and press H to bring it to the table. Careful cooking earns stars, fills you up, and makes your family happier. Buy appliances that let you make lattes, cocoa, breakfast sandwiches, smoothies, cinnamon rolls and soup, and comforts like a family dining table that make every meal happier. Babies under one do not ask, and children under 13 never get coffee. This replaces the cafe counter from 2.28.0; if you bought cafe decorations, your money was given back.
 
 New in 2.28.0: New Coffee Shops tab (Ctrl+J): six coffee shops, each with its own menu, and a punch card at each (the tenth is free). New Flea Markets and Antique Stores tab (Ctrl+B): two flea markets and three antique stores with 26 sellers and 192 things found nowhere else in the game. Make an offer once on each thing. Antiques are one of a kind.
@@ -737,6 +747,9 @@ class Sound:
         self.fx_off_id = 0
         self._timers = set()
         self._fx_pipes = set()
+        self._fx_order = []        # 2.29.2: effects in the order they started, oldest first
+        self._fx_started = {}      # 2.29.2: sound name -> when it last started
+        self._fx_hids = {}         # 2.29.5: pipeline -> its bus handler ids, so it can be freed
         self._samples = {}
         self._last_take = {}
         self._scene_pipes = set()
@@ -967,10 +980,46 @@ class Sound:
         self._last_take[name] = random.choice(fresh)
         return self._last_take[name]
 
+    FX_MAX = 12          # 2.29.2: at most this many sound effects at once
+    FX_REPEAT_S = 0.09   # 2.29.2: the same sound is not started again sooner than this
+
+    def _stop_fx(self, pipe):
+        """2.29.5: stop an effect AND let it be freed. Its bus handlers held the pipeline, so a
+        finished effect was never freed and kept two open files. After about 500 effects (a walk
+        through the mall's shop bells) the game ran out of open files and crashed."""
+        if pipe not in self._fx_pipes:
+            return False
+        self._fx_pipes.discard(pipe)
+        self._scene_pipes.discard(pipe)
+        if pipe in self._fx_order:
+            self._fx_order.remove(pipe)
+        bus = pipe.get_bus()
+        for hid in self._fx_hids.pop(pipe, ()):
+            bus.disconnect(hid)
+        bus.remove_signal_watch()
+        pipe.set_state(Gst.State.NULL)
+        return False
+
+    def _make_room_for_fx(self):
+        """2.29.2: every effect has its own pipeline and its own connection to the sound server.
+        Walking through the shops started hundreds at once (475 shop bells in one walk through
+        every store), which could stall the game and the screen reader's sound. Stop the oldest."""
+        self._fx_order = [p for p in self._fx_order if p in self._fx_pipes]
+        while len(self._fx_order) >= self.FX_MAX:
+            old = next((p for p in self._fx_order if p not in self._scene_pipes), self._fx_order[0])
+            self._fx_order.remove(old)
+            self._stop_fx(old)
+
     def _play_wav(self, name, volume=0.75, pan=0.0):
+        base = name
         name = self._pick(name)
         if not self.ok or name not in self._samples:
             return False
+        now = time.monotonic()
+        if now - self._fx_started.get(base, -1.0) < self.FX_REPEAT_S:
+            return True          # the same sound just started; holding an arrow key must not pile them up
+        self._fx_started[base] = now
+        self._make_room_for_fx()
         sr, ch, _arr, raw = self._samples[name]
         caps = f"audio/x-raw,format={_raw_format(self._samples[name])},channels={ch},rate={sr},layout=interleaved"
         try:
@@ -983,16 +1032,17 @@ class Sound:
         self._el(pipe, "vol").set_property("volume", volume)
         bus = pipe.get_bus()
         bus.add_signal_watch()
+        ref = weakref.ref(pipe)
 
         def _cleanup(*_args):
-            if pipe in self._fx_pipes:
-                self._fx_pipes.discard(pipe)
-                bus.remove_signal_watch()
-                pipe.set_state(Gst.State.NULL)
+            p = ref()
+            if p is not None:
+                GLib.idle_add(self._stop_fx, p)   # not from inside the bus's own signal
 
-        bus.connect("message::eos", _cleanup)
-        bus.connect("message::error", _cleanup)
+        self._fx_hids[pipe] = (bus.connect("message::eos", _cleanup),
+                               bus.connect("message::error", _cleanup))
         self._fx_pipes.add(pipe)
+        self._fx_order.append(pipe)
         pipe.set_state(Gst.State.PLAYING)
         src = self._el(pipe, "src")
         buf = Gst.Buffer.new_wrapped(raw)
@@ -1059,10 +1109,8 @@ class Sound:
                 self._amb_vol = 0.0
             if self.amb is not None:
                 self._el(self.amb, "vol").set_property("volume", 0.0)
-        for p in self._scene_pipes & self._fx_pipes:
-            self._fx_pipes.discard(p)
-            p.get_bus().remove_signal_watch()
-            p.set_state(Gst.State.NULL)
+        for p in list(self._scene_pipes & self._fx_pipes):
+            self._stop_fx(p)
         self._scene_pipes = set()
 
     def scene(self, name, volume=0.38, loop=True):
@@ -1476,8 +1524,7 @@ class Sound:
             if p is not None:
                 self._el(p, "vol").set_property("volume", 0.0)
         for p in list(self._fx_pipes):
-            self._fx_pipes.discard(p)
-            p.set_state(Gst.State.NULL)
+            self._stop_fx(p)
 
     def shutdown(self):
         self.silence()
@@ -1663,6 +1710,7 @@ def load_save():
     market.ensure(data)
     gas_station.ensure(data)
     vape_shop.ensure(data)
+    cleaning_jobs.migrate(data)          # 2.29.3: pool jobs became water filtration jobs
     cafe_market.ensure_home_cook(data)   # 2.28.2: the cafe counter became home cooking
     return data
 
@@ -2354,6 +2402,10 @@ world_more.extend_vehicles(TRUCKS)
 rides_food.extend_vehicles(TRUCKS)
 # 2.25.0: 8 electric vehicles (always after the free cars, so saves keep their numbers).
 market.extend_vehicles(TRUCKS)
+# 2.29.0: Aqua Sona and Sona Cleaning Services, cleaning jobs with their own tab.
+cleaning_jobs.merge_into_game(sys.modules[__name__], city_life)
+# 2.29.1: jobs at the Vape Shop and the coffee shops.
+shop_jobs.merge_into_game(sys.modules[__name__], city_life)
 mall_world.install(city_life, home_life)
 home_life.install(city_life)
 
@@ -3745,9 +3797,11 @@ class CityLifePages:
         i = st["dept"].get_active()
         depts = mall_world.departments(st["all"])
         st["shown"] = list(st["all"]) if i <= 0 else [s for s in st["all"] if s["kind"] == depts[i - 1]]
+        st["refilling"] = True       # 2.29.2: emptying the chooser is not walking into a shop
         st["combo"].remove_all()
         for s in st["shown"]:
             st["combo"].append_text(mall_world.shop_label(s))
+        st["refilling"] = False
         st["combo"].set_active(0)
         if st["dept"].has_focus() or st["dept"].get_property("popup-shown"):
             if self.snd():
@@ -3759,6 +3813,8 @@ class CityLifePages:
             self.sound.effect_named("hangers" if self._shop_state(key)[1].get("colors") in ("clothes", "shoes") else "chime", 0.5)
 
     def _shop_changed(self, key):
+        if getattr(self, f"_shop_{key}").get("refilling") or getattr(self, f"_shop_{key}")["combo"].get_active() < 0:
+            return
         st, s = self._shop_state(key)
         self._shop_fill(key, keep=False)
         if self.snd():
@@ -6025,6 +6081,82 @@ class DailyLifePages:
         self.say(getattr(self, "_interview_note", "") + msg)
         return ok
 
+    # ---- 2.29.0: Aqua Sona and Sona Cleaning Services tab (Ctrl+U) ---------------
+    def build_cleaning(self):
+        sc_win, box = self._page_box("cleaning_title", "cleaning_info")
+        self.cleaning_jobs = self._list(box, "Cleaning jobs", "Select a job and press Enter or Get hired", 170,
+                                        self.cleaning_hire)
+        self._button_row(box, [
+            ("Get hired", "A short interview, then you work for Aqua Sona or Sona Cleaning Services", self.cleaning_hire),
+            ("Work in person", "The work van takes you to the customer, then a key for each step", self.cleaning_shift),
+            ("Work from home", "Aqua Sona only: repair systems and set up new ones remotely from your home office",
+             self.cleaning_wfh),
+        ])
+        self._task_area(box, "cleaning", "Cleaning job in progress")
+        return sc_win
+
+    def refresh_cleaning(self):
+        if not hasattr(self, "cleaning_jobs"):
+            return
+        self.cleaning_title.set_text(cleaning_jobs.TAB_TITLE)
+        self.cleaning_info.set_text(cleaning_jobs.summary(self.data))
+        emp = self.data["employment"]
+        rows = []
+        for r in cleaning_jobs.ROLES:
+            mine = " Your job now." if emp.get("hired") and emp.get("role_id") == r["id"] else ""
+            rows.append(f"{r['title']} at {r['employer']}, {money(degree_pay(self.data, r['pay']))} per shift. "
+                        f"{r['desc'].split(' $')[0]}{mine}")
+        self._fill_list(self.cleaning_jobs, rows)
+
+    def cleaning_hire(self, *_a):
+        if not self.check_not_handcuffed():
+            return False
+        row = self.cleaning_jobs.get_selected_row()
+        role = cleaning_jobs.ROLES[row.get_index()] if row is not None else None
+        if role is None:
+            return self.say("Choose a cleaning job in the list first.")
+        emp = self.data["employment"]
+        if emp.get("hired") and emp.get("role_id") == role["id"]:
+            return self.say(f"You already work as a {role['title']} at {role['employer']}. Press Work in person.")
+        if not self.run_interview(role):
+            self.save()
+            self.refresh_all()
+            return False
+        ok, msg = hire_career_role(self.data, role)
+        if ok and self.snd():
+            self.sound.job_hired()
+        self.save()
+        self.refresh_all()
+        self.say(getattr(self, "_interview_note", "") + msg)
+        return ok
+
+    def cleaning_shift(self, *_a):
+        if not self.check_not_handcuffed():
+            return False
+        if not cleaning_jobs.is_cleaning_job(self.data):
+            return self.say("Get hired by Aqua Sona or Sona Cleaning Services first. Choose a job and press Get hired.")
+        role = find_role(self.data["employment"]["role_id"])
+
+        def done(_t):
+            res = complete_career_shift(self.data)
+            if self.snd() and res.get("ok"):
+                self.sound.later(300, self.sound.bank_atm if res.get("deposit") else self.sound.cash)
+            return res["msg"]
+
+        title = ("In-person service visit for Aqua Sona" if role["employer"] == cleaning_jobs.AQUA
+                 else f"Cleaning shift for {role['employer']}")
+        task = daily_life.new_task("cleaning", role["id"], title, cleaning_jobs.shift_steps(role))
+        self._start_task("cleaning", task, done, intro=f"The {role['employer']} van honks outside.")
+        return True
+
+    def cleaning_wfh(self, *_a):
+        """2.29.3: Aqua Sona jobs can be done from home, like on the Home Office tab."""
+        emp = self.data["employment"]
+        if not (cleaning_jobs.is_cleaning_job(self.data) and emp.get("employer") == cleaning_jobs.AQUA):
+            return self.say("Only Aqua Sona jobs can be done from home. Get hired by Aqua Sona first.")
+        self.notebook.set_current_page(self.notebook.page_num(self.pages["office"]))
+        return self.office_wfh()
+
     # ---- clock, top bar, captions and online players ----------------------------
     def refresh_topbar(self):
         if not hasattr(self, "topbar"):
@@ -7403,6 +7535,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             ("mechanic", "Mechanic (_9)", self.build_mechanic),
             ("delivery", "Food De_livery, Uber & Lyft", self.build_delivery),
             ("home", "H_ome", lambda: self._wrap_home(self.build_home())), ("office", "Home Office (Ctrl+O)", self.build_office),
+            ("cleaning", "Aqua Sona and Sona Cleaning Services (Ctrl+U)", self.build_cleaning),
             ("kitchen", "Kitchen (_X)", self.build_kitchen), ("gym", "Gym (_0)", self.build_gym),
             ("store", "Stor_e", self.build_store),
             ("mall", "M_all", self.build_mall), ("combat", "_Combat", self.build_combat),
@@ -7930,6 +8063,17 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         self._button_row(box, [("_Buy it", "Buy the chosen vape or refill", self.vape_buy),
                                ("_Take a vape hit", "Take a hit from your vape (K)", self.do_vape),
                                ("Switch between vape and _cigarettes", "Choose whether K vapes or smokes", self.vape_toggle)])
+        # 2.29.4: work at the Vape Shop right from its own tab
+        self._heading(box, "Work at the Vape Shop:")
+        self.vape_work_info = Gtk.Label(label="", xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.vape_work_info, False, False, 2)
+        self.vape_jobs = self._list(box, "Vape Shop jobs", "Select a job and press Enter or Get hired", 80,
+                                    self.vape_hire)
+        self._button_row(box, [
+            ("Get hired", "A short interview, then you work at The Vape Shop", self.vape_hire),
+            ("Work a shift", "Open the shop and work a shift, one key press at a time", self.vape_shift),
+        ])
+        self._task_area(box, "vape", "Vape Shop shift in progress")
         return sc_win
 
     def _vape_shelf(self):
@@ -7945,6 +8089,47 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         i = vape_shop.FLAVORS.index(v["flavor"])
         if self.vape_flavor_combo.get_active() != i:
             self.vape_flavor_combo.set_active(i)
+        self.vape_work_info.set_text(shop_jobs.work_summary(self.data))
+        self._fill_list(self.vape_jobs, shop_jobs.role_rows(self.data))
+
+    def vape_hire(self, *_a):
+        if not self.check_not_handcuffed():
+            return False
+        row = self.vape_jobs.get_selected_row()
+        role = shop_jobs.VAPE_ROLES[row.get_index()] if row is not None else None
+        if role is None:
+            return self.say("Choose a Vape Shop job in the list first.")
+        emp = self.data["employment"]
+        if emp.get("hired") and emp.get("role_id") == role["id"]:
+            return self.say(f"You already work as a {role['title']} at The Vape Shop. Press Work a shift.")
+        if not self.run_interview(role):
+            self.save()
+            self.refresh_all()
+            return False
+        ok, msg = hire_career_role(self.data, role)
+        if ok and self.snd():
+            self.sound.job_hired()
+        self.save()
+        self.refresh_all()
+        self.say(getattr(self, "_interview_note", "") + msg)
+        return ok
+
+    def vape_shift(self, *_a):
+        if not self.check_not_handcuffed():
+            return False
+        if not shop_jobs.is_vape_job(self.data):
+            return self.say("Get hired at The Vape Shop first. Choose a job and press Get hired.")
+
+        def done(_t):
+            res = complete_career_shift(self.data)
+            if self.snd() and res.get("ok"):
+                self.sound.later(300, self.sound.bank_atm if res.get("deposit") else self.sound.cash)
+            return res["msg"]
+
+        role = find_role(self.data["employment"]["role_id"])
+        task = daily_life.new_task("vape", role["id"], f"{role['title']} shift at The Vape Shop", shop_jobs.VAPE_STEPS)
+        self._start_task("vape", task, done, intro="You walk in to start your shift.")
+        return True
 
     def vape_flavor(self):
         f = vape_shop.FLAVORS[max(0, self.vape_flavor_combo.get_active())]
@@ -10725,6 +10910,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         self.refresh_gym()
         self.refresh_kitchen()
         self.refresh_office()
+        self.refresh_cleaning()
         self.refresh_journal()
         self.refresh_family()
         self.refresh_children()
@@ -12492,8 +12678,9 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         pipe.set_property("volume", 0.9)
         bus = pipe.get_bus()
         bus.add_signal_watch()
-        bus.connect("message::eos", lambda *_a: GLib.idle_add(self.stop_greeting, pipe))
-        bus.connect("message::error", lambda *_a: GLib.idle_add(self.stop_greeting, pipe))
+        ref = weakref.ref(pipe)     # 2.29.5: holding the pipeline here kept it from ever being freed
+        done = lambda *_a: GLib.idle_add(self.stop_greeting, ref()) if ref() is not None else None
+        self._greet_hids = (bus.connect("message::eos", done), bus.connect("message::error", done))
         self.greet_pipe = pipe
         pipe.set_state(Gst.State.PLAYING)
         return True
@@ -12502,7 +12689,11 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         pipe = self.greet_pipe
         if pipe is not None and (only is None or only is pipe):
             self.greet_pipe = None
-            pipe.get_bus().remove_signal_watch()
+            bus = pipe.get_bus()
+            for hid in getattr(self, "_greet_hids", ()):
+                bus.disconnect(hid)
+            self._greet_hids = ()
+            bus.remove_signal_watch()
             pipe.set_state(Gst.State.NULL)
         return False
 
@@ -12534,6 +12725,9 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             return True
         if ctrl and k in (Gdk.KEY_o, Gdk.KEY_O):
             self.notebook.set_current_page(self.notebook.page_num(self.pages["office"]))
+            return True
+        if ctrl and k in (Gdk.KEY_u, Gdk.KEY_U) and not isinstance(self.get_focus(), Gtk.Entry):
+            self.notebook.set_current_page(self.notebook.page_num(self.pages["cleaning"]))
             return True
         if ctrl and k in (Gdk.KEY_w, Gdk.KEY_W):
             self.notebook.set_current_page(self.notebook.page_num(self.pages["workday"]))

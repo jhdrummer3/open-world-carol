@@ -32,6 +32,40 @@ Made for **blind and sighted players**:
 - Over 160 spatial stereo sound effects (including modern 2021–2026 CC0/Public Domain recordings): engines, gear changes, indicators, horn, air brakes, crashes, camera flash,
   low-fuel alarm, refuelling, seamless constant building interiors, home rooms, weather, and town natural scapes, biometric fingerprint smart door locks, Mall & grocery checkout, Coffee Pot & Fridge, Plane startup/takeoff/cruise/landing, Combat Arena punches/kicks/blocks/whooshes/bell/cheer, page transitions, and delivery tunes.
 
+## New in 2.29.5: no more crashes in the mall
+
+- Every sound effect used to stay in memory after it finished, keeping two open files. After about 500 sounds (a walk past the mall's shop bells) the game ran out of open files and crashed. Finished sounds are now freed.
+
+## New in 2.29.4: work at the Vape Shop
+
+- The Vape Shop tab has its own work section: get hired as a Sales Associate or Manager, then press Work a shift and do it step by step (unlock, check IDs, help customers, ring up sales, restock, count the register).
+
+## New in 2.29.3: Aqua Sona, water filtration
+
+- Aqua Sona is now a water filtration company, with three jobs: Remote Water System Technician, Water Filtration Installer and Water Filtration Service Technician.
+- Work from home: on the Home Office tab (Ctrl+O), or Work from home on the Aqua Sona tab. Answer customers' video calls, repair their systems remotely and help them set up new ones.
+- Work in person: Work in person on the Aqua Sona tab (the van takes you to the customer to install a system, change the filters and test the water), or drive to work from the Work Day tab for the in-person bonus.
+- If you had the pool or spa job from 2.29.0, you are now a Water Filtration Service Technician.
+
+## New in 2.29.2: no more freezes in the stores and shops
+
+- Walking through the stores and shops quickly could freeze the game. Every shop you walked into started a new sound, each with its own connection to the computer's sound system, and they piled up: up to 273 at once in a walk through every store.
+- Now at most 12 sounds play at once (the oldest stops), the same sound is not started again within a tenth of a second, and changing departments no longer rings the shop bell twice. Walking through all 188 mall stores is twice as fast.
+
+## New in 2.29.1: jobs at the Vape Shop and the coffee shops
+
+- The Jobs tab (Alt+J) has a new group: Vape Shop and coffee shops.
+- The Vape Shop: Vape Shop Sales Associate and Vape Shop Manager. The interview asks about checking IDs and helping customers.
+- A job at every coffee shop: Coffee Shop Shift Leader and Coffee Shop Barista (Maple Ridge Coffee House), Coffee Roaster (Copper Kettle Roastery), Espresso Barista (Lighthouse Espresso Bar), Tea and Coffee Server (Blue Heron Tea and Coffee), Night Shift Barista (Night Owl Coffee) and Bakery Cafe Baker (Sugar Pine Bakery Cafe).
+- No degree needed. Pass the interview, then work your shifts on the Work Day tab.
+
+## New in 2.29.0: Aqua Sona and Sona Cleaning Services
+
+- A new tab next to the Home Office: Aqua Sona and Sona Cleaning Services (Ctrl+U). Aqua Sona cleans pools and hot tubs. Sona Cleaning Services cleans homes and offices.
+- Five cleaning jobs: Pool Cleaning Technician and Hot Tub and Spa Cleaner at Aqua Sona; House Cleaner, Office Cleaner and Cleaning Crew Leader at Sona Cleaning Services. No degree needed.
+- Press Get hired for a short interview about cleaning safely. Then press Work a cleaning shift: the company work van picks you up, and you skim, scrub, sweep and vacuum one key press at a time, with real sounds.
+- The cleaning jobs are also on the Jobs tab, in their own category, and in the online job search on the Home Office tab.
+
 ## New in 2.28.2: cook for yourself and your family
 
 - The Kitchen tab (Alt+X) now has Cook for Yourself and Your Family, like working in your own kitchen at home. Inside at home, press Who is hungry: you, your spouse or one of your children (one year and older) asks for something.

@@ -292,6 +292,51 @@ def run(win):
         press(win, "ltrpns")
         check(win.data["employment"]["shifts"] == shifts + 1 and win.data["daily"]["wfh_shifts"] == 1, "WFH shift: " + status(win))
 
+        # 2.29.0: Aqua Sona and Sona Cleaning Services tab (Ctrl+U): get hired, then a cleaning shift.
+        real_keys(win, ["Escape"])
+        ev = Gdk.Event.new(Gdk.EventType.KEY_PRESS)
+        ev.keyval = Gdk.KEY_u
+        ev.state = Gdk.ModifierType.CONTROL_MASK
+        ev.window = win.get_window()
+        win.emit("key-press-event", ev)
+        check(win.notebook.get_current_page() == win.notebook.page_num(win.pages["cleaning"]), "Ctrl+U opens the cleaning tab")
+        check(win.cleaning_title.get_text() == "Aqua Sona and Sona Cleaning Services", win.cleaning_title.get_text())
+        check(len(win.cleaning_jobs.get_children()) == 6, "six jobs listed")
+        check(not win.cleaning_shift(), "no cleaning shift before you are hired")
+        win.cleaning_jobs.select_row(win.cleaning_jobs.get_row_at_index(0))
+        check(win.cleaning_hire(), "cleaning hire: " + status(win))
+        check(win.data["employment"]["employer"] == "Aqua Sona", "hired by Aqua Sona")
+        # 2.29.3: Aqua Sona jobs work from home too, with their own steps.
+        shifts = win.data["employment"]["shifts"]
+        check(win.cleaning_wfh(), "Aqua Sona work from home: " + status(win))
+        check(win.notebook.get_current_page() == win.notebook.page_num(win.pages["office"]), "work from home opens the Home Office")
+        real_keys(win, "lcrfns")
+        check(win.data["employment"]["shifts"] == shifts + 1, "Aqua Sona work from home paid: " + status(win))
+        win.notebook.set_current_page(win.notebook.page_num(win.pages["cleaning"]))
+        shifts = win.data["employment"]["shifts"]
+        check(win.cleaning_shift(), "cleaning shift: " + status(win))
+        check(win.get_focus() is win.task_label_cleaning, "the focus moves to the cleaning step line")
+        real_keys(win, "voifwt")
+        check(win.data["employment"]["shifts"] == shifts + 1, "cleaning shift paid: " + status(win))
+        win.cleaning_jobs.select_row(win.cleaning_jobs.get_row_at_index(3))
+        check(win.cleaning_hire() and win.data["employment"]["employer"] == "Sona Cleaning Services", "Sona Cleaning hire")
+        check(win.cleaning_shift(), "Sona cleaning shift: " + status(win))
+        real_keys(win, "vktwbsu")
+        check(win.data["employment"]["shifts"] == shifts + 2, "Sona cleaning shift paid: " + status(win))
+
+        # 2.29.4: work at the Vape Shop right on its own tab.
+        win.notebook.set_current_page(win.notebook.page_num(win.pages["vape"]))
+        check(len(win.vape_jobs.get_children()) == 2, "two Vape Shop jobs listed on the Vape Shop tab")
+        check(not win.vape_shift(), "no Vape Shop shift before you are hired")
+        win.vape_jobs.select_row(win.vape_jobs.get_row_at_index(0))
+        check(win.vape_hire() and win.data["employment"]["employer"] == "The Vape Shop", "Vape Shop hire: " + status(win))
+        check("(your job)" in win.vape_jobs._ow_texts[0], "your job is marked")
+        shifts = win.data["employment"]["shifts"]
+        check(win.vape_shift(), "Vape Shop shift: " + status(win))
+        check(win.get_focus() is win.task_label_vape, "the focus moves to the Vape Shop step line")
+        real_keys(win, "kbifrsc")
+        check(win.data["employment"]["shifts"] == shifts + 1, "Vape Shop shift paid: " + status(win))
+
         # Clock, captions and online alerts.
         win.clock_custom.set_active(True)
         win.clock_hour.set_value(7)
