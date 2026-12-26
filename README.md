@@ -38,6 +38,93 @@ Or, in a copy of this repo: `bash scripts/build-linux.sh`. With Nix (Sona, NixOS
 - Over 160 spatial stereo sound effects (including modern 2021–2026 CC0/Public Domain recordings): engines, gear changes, indicators, horn, air brakes, crashes, camera flash,
   low-fuel alarm, refuelling, seamless constant building interiors, home rooms, weather, and town natural scapes, biometric fingerprint smart door locks, Mall & grocery checkout, Coffee Pot & Fridge, Plane startup/takeoff/cruise/landing, Combat Arena punches/kicks/blocks/whooshes/bell/cheer, page transitions, and delivery tunes.
 
+## New in 2.36.0: Daily Goals, Daily Missions and Daily Achievements
+
+- Daily Goals tab (Ctrl+Shift+G on the computer): today's three goals, your goal streak (days in a row with every goal done) and the last 7 days.
+- Daily Missions tab (Ctrl+Shift+M): three new missions every day, such as Gig Hustle, Healthy Day or Dinner Guest. They all run at once, so there is nothing to start: just play. Finish all three in one day for a $25,000 bonus.
+- Daily Achievements tab (Ctrl+Shift+A): four new achievements to earn every day, such as Gym Hero, Master Chef or Jack of All Trades. Earn all four in one day for a $15,000 bonus.
+- Everything starts over at midnight. The phone gets the same goals, missions and achievements as the computer on the same day.
+- Fixed: the first thing you did after midnight did not count for that day's goals.
+
+## New in 2.35.1: missions fixed
+
+- Road Warrior: the Quick drive now counts as a drive. Before, only the full drive counted.
+- Social Butterfly: every new friend now counts, also friends who accept your request and friends you add yourself. Before, only requests you accepted counted, so the mission could get stuck.
+- Healthy Life on the phone: a cooking class or a dish now counts once, not twice.
+
+## New in 2.35.0: cooking classes in the Kitchen
+
+- The Kitchen tab (Alt+X on the computer) has cooking classes: Baking with Chef Marie, Italian Cooking with Chef Marco, Grilling and Barbecue with Pitmaster Earl, Mexican Cooking with Chef Lupe and Asian Cooking with Chef Lin.
+- Each cuisine has three classes, Beginner, Intermediate and Advanced, cooked along one step at a time with real kitchen sounds.
+- Every class you pass adds a dish you can cook any time, such as chocolate chip cookies, homemade pizza or smoked ribs. Buy the ingredients, cook it step by step, eat a plate, and the leftovers go in your fridge.
+
+## New in 2.34.1: crocheting and four more crafts
+
+- Crocheting is now its own craft at the Craft Center, taught by Aunt Lucy: crocheted coasters, a crocheted teddy bear and a granny-square blanket.
+- Knitting with Grandma Rose now ends with a cozy knitted sweater.
+- Four more crafts: embroidery and cross-stitch, macrame, scrapbooking and card making, and origami. Fifteen crafts in all.
+
+## New in 2.34.0: the Craft Center
+
+- New Craft Center (Ctrl+I on the computer): learn ten crafts, knitting and crochet, woodworking, pottery, painting, jewelry making, sewing, candle making, leatherworking, soap making and quilting, each with its own teacher.
+- Every craft has three classes, Beginner, Intermediate and Advanced, done one step at a time with real sounds.
+- Every class you pass lets you make a new project, such as a birdhouse, a glazed mug or a silver ring. Buy the materials, make it step by step, and it goes on your craft shelf. Sell everything on your shelf at the craft fair.
+- Crafts count for daily goals, a new mission (The Maker) and two new achievements (Crafty and Artisan).
+- New sounds, real recordings from BigSoundBank (CC0), uncompressed 24-bit 48 kHz: a sewing machine, scissors, a match, sanding and an anvil.
+
+## New in 2.33.1: a black Pontiac Trans Am
+
+- Everyone now owns a black 1977 Pontiac Firebird Trans Am with gold pinstripes, a gold firebird on the hood, T-tops and a 6.6 litre V8. It is in your Garage; choose it to drive it. It has its own real engine sound.
+
+## New in 2.33.0: goals, missions, stories, Sona AI food delivery, rooms and visitors
+
+- New tab Goals, Missions and Story (Ctrl+D on the computer): three daily goals every day with rewards, missions with several parts, an achievement board with 26 achievements, and story lines. Follow a built-in story (New in Town, Food Empire, Fresh Start), where some chapters let you choose what happens next, or write your own story chapter by chapter and play it.
+- Sona AI food delivery on the Food Delivery tab: type what you feel like eating, pick a budget, and Sona AI picks the meal and says why. A self-driving robot car or a delivery drone brings it. It can also order by itself when you get very hungry.
+- Food comes to your front door. While it is on the way you hear each step (order accepted, cooking, picked up, almost there). Then the doorbell rings; answer the door (Ctrl+R on the computer) and you are told your order was successful, and you get your food. Away from home, the driver finds you.
+- Every home has bedrooms and bathrooms, more in bigger homes, and the grandest homes have a dining room, home theater or game room. New tab Rooms, Front Door and Visitors (Ctrl+R): walk into any room and nap, shower, brush your teeth and more.
+- Invite a friend over and hear each step until they knock. Answer the door, then chat, watch TV, share a snack, play a board game, listen to music or give a tour of your home. Now and then a friend drops by on their own.
+- New sounds, uncompressed 24-bit 48 kHz from BigSoundBank (CC0): a delivery drone, a doorbell and a door knock.
+
+## New in 2.32.1: the central server is its own program
+
+- The central server now comes from its own program, [Open World Central Server](https://github.com/sona-groop/open-world-central-server). The game's Server tab says so, and the NixOS module moved there.
+
+## New in 2.32.0: host it yourself, or use the central server
+
+- At the top of the Server tab (Ctrl+H), **How do you want to play?** has four choices:
+  - **Play on my own**: no server.
+  - **Host a server on my computer**: your computer is the server, and others join with its address.
+  - **Connect to the central Open World server**: play with everyone there, without hosting anything.
+  - **Join a friend's server**: type the address your friend gives you.
+- The game remembers the choice and plays that way every time it starts. If the central or friend's server cannot be reached, it tries again every minute.
+- The central server's address goes in **Central server address** on the Server tab. A built-in address can be set in `ow_net.py` (`CENTRAL_SERVER`) or with the `OPEN_WORLD_CENTRAL_SERVER` environment variable.
+
+### Running the central server
+
+The central server is its own program: **[Open World Central Server](https://github.com/sona-groop/open-world-central-server)**. Whoever has it can host the central server: open it, press **Start the server**, and give players the address it says. It also has a NixOS module for running it on an internet server.
+
+## New in 2.31.0: host your other apps and games too
+
+- The Server tab has a list called **Apps and games to host**. It shows every app on this computer with a web version (a `www`, `web` or `mobile/www` folder with an `index.html` in `~/Projects`), named from its page title. Check the ones to host; Space checks or unchecks. **Add a folder** hosts any other web app.
+- While the server runs, the checked apps are listed on its web page under "Apps and games on this server", each at `/apps/NAME/`. Sounds and music can be streamed in parts, so they play on phones too.
+- Every app keeps its own saved progress: the server gives each app's saved data its own name, so two apps that both save "settings" do not mix.
+- **Always Talking With Sona** has its own server, so it is shared on port 8471. Open World starts it if it is not running, and passes other computers through to it.
+- Without the game: `open-world-server --apps-in ~/Projects` hosts every web app it finds there, and `--app FOLDER` hosts one folder.
+
+## New in 2.30.0: play together on a server
+
+- A server is built into the game. On the new **Server** tab (Ctrl+H), press **Start hosting**. The game says the address others type to join, and can copy it.
+- Others type that address in **Server address to join** and press **Join**.
+- Everyone on the server sees who is online on the Friends tab and hears when someone comes online. Texts on the Bank and Phone tab go to the other person's computer. Friend requests go to the real person, who accepts or declines them.
+- The server has a web page made for screen readers and for sighted people: players online, everyone who joined, and how to join. It updates by itself without moving your place, and says who came online.
+- It can also run on a computer with no screen, for people anywhere on the internet:
+
+      open-world-server --port 8475 --name "Maple Ridge Server"
+
+  Add `--address http://your.server.name:8475` so the web page shows the right address.
+- Your game, money and things stay on your own computer. The server only keeps your player name, city, vehicle, what you are doing, your texts and friend requests. Each name can be used by one person on a server.
+- The host's firewall must let the port (8475) in.
+
 ## New in 2.29.5: no more crashes in the mall
 
 - Every sound effect used to stay in memory after it finished, keeping two open files. After about 500 sounds (a walk past the mall's shop bells) the game ran out of open files and crashed. Finished sounds are now freed.

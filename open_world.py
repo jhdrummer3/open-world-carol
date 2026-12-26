@@ -61,9 +61,16 @@ import rides_food  # noqa: E402
 import market  # noqa: E402
 import gas_station  # noqa: E402
 import vape_shop  # noqa: E402
+import goals_story  # noqa: E402
+import home_visits  # noqa: E402
+import crafts  # noqa: E402
+import bowling  # noqa: E402  2.37.0: the Bowling Alley
 import cafe_market  # noqa: E402
 import cleaning_jobs  # noqa: E402
 import shop_jobs  # noqa: E402
+import ow_apps  # noqa: E402
+import ow_net  # noqa: E402
+import ow_server  # noqa: E402
 import types  # noqa: E402
 
 try:
@@ -494,8 +501,45 @@ On the Drive tab: W walk out or in, I get in, N engine on or off, O get out, D d
 K drive to work and H drive home, each with every step done for you.
 F2 or Ctrl+T: say the time on the game clock.  Ctrl+F: search for players on the Friends tab.
 Ctrl+W: Work Day tab.  Ctrl+K: Children tab.  Ctrl+J: Coffee Shops.  Ctrl+B: Flea Markets and Antique Stores.  Ctrl+M: music off or on.  Ctrl+L: Closet.  Ctrl+P: Put Things Away.
+Ctrl+H: Server, play together with people on other computers.
+Ctrl+R: Rooms, Front Door and Visitors. When the doorbell rings or someone knocks, Ctrl+R answers the door.
+Ctrl+I: Craft Center, take classes to learn crafts, make things and sell them at the craft fair.
+Ctrl+D: Goals, Missions and Story: daily goals, missions, the achievement board, and stories to follow or write yourself.
+Ctrl+Shift+G: Daily Goals: today's three goals, your goal streak and the last 7 days.
+Ctrl+Shift+M: Daily Missions: three new missions every day, all running at once.
+Ctrl+Shift+A: Daily Achievements: four new achievements to earn every day.
+Ctrl+Shift+D: Must Do Today: the everyday things you must do each day, the same list every day, with a reward for each and a streak.
+Ctrl+Shift+B: Bowling Alley: bowl ten frames alone or against a friend, play pinball and laser tag, sing karaoke and visit the snack bar. On that tab: 1 to 6 aim, S, M or H rolls soft, medium or hard, N starts a game, R tells the score. Arrows flip the pinball flippers or fire in laser tag.
 
 New in 2.28.1: no more freezing. After almost every action the game used to rebuild every list in the window, over 1,100 lines, and tell the screen reader about each one. That could freeze the game, most often in the Mall. Now only the lines that change are updated, so the game stays quick, and lists keep your place after you buy something.
+
+New in 2.38.0: a new tab, Must Do Today (Ctrl+Shift+D). It lists the everyday things you must do each day, the same six every day: collect your Daily Streak reward, eat a meal, go to work, get some exercise, get out of the house and spend time with someone. Each one pays $3,000, doing all six pays a $15,000 bonus, and your Must Do streak counts the days in a row you did everything. The Hear what is left button says what you still have to do today. Also new: every developer of the game gets $800,000,000, once, also when they already had a game going.
+
+New in 2.37.0: the Bowling Alley tab (Ctrl+Shift+B). Bowl ten frames with real ten-pin scoring, by yourself or against a friend or one of the regulars. Choose where to aim with 1 to 6 (4 is the pocket, the best spot for strikes) and roll soft, medium or hard with S, M or H. After your first ball the game tells you which pins are still standing and where to aim for the spare. You hear the ball roll down the lane and the pins crash, from a real bowling alley recording, and the crowd cheers your strikes and spares. Buy your own shoes and ball at the pro shop. Also at the alley: a pinball machine, a laser tag arena where you listen for the other team and fire that way, karaoke night, and a snack bar with popcorn, nachos, pizza and slushies.
+
+New in 2.36.0: three new tabs. Daily Goals (Ctrl+Shift+G) shows today's three goals, your goal streak (days in a row with every goal done) and the last 7 days. Daily Missions (Ctrl+Shift+M) gives you three new missions every day; they all run at once, so just play, and finishing all three pays a $25,000 bonus. Daily Achievements (Ctrl+Shift+A) gives you four new achievements to earn every day, such as Gym Hero or Jack of All Trades; earning all four pays a $15,000 bonus. Everything starts over at midnight. Also fixed: the first thing you did after midnight did not count for that day's goals.
+
+New in 2.35.1: missions fixed. Road Warrior now counts the Quick drive, not only the full drive. Social Butterfly now counts every new friend: friends who accept your request and friends you add, not only requests you accept. On the phone, a cooking class or dish now counts once for Healthy Life instead of twice.
+
+New in 2.35.0: cooking classes on the Kitchen tab (Alt+X). Learn five cuisines from real chefs: Baking with Chef Marie, Italian Cooking with Chef Marco, Grilling and Barbecue with Pitmaster Earl, Mexican Cooking with Chef Lupe and Asian Cooking with Chef Lin. Each has three classes, Beginner, Intermediate and Advanced, cooked along one step at a time with real kitchen sounds. Every class you pass adds a dish you can cook any time: buy the ingredients, cook it step by step, eat a plate, and the leftovers go in your fridge.
+
+New in 2.34.1: crocheting is now its own craft at the Craft Center, with Aunt Lucy: coasters, a crocheted teddy bear and a granny-square blanket. Knitting with Grandma Rose now ends with a cozy sweater. Four more crafts are new too: embroidery and cross-stitch, macrame, scrapbooking and card making, and origami. That makes fifteen crafts.
+
+New in 2.34.0: the Craft Center (Ctrl+I). Learn fifteen crafts: knitting, crocheting, woodworking, pottery, painting, jewelry making, sewing, candle making, leatherworking, soap making, quilting, embroidery and cross-stitch, macrame, scrapbooking and card making, and origami. Each craft has a teacher and three classes, Beginner, Intermediate and Advanced, done one step at a time with real sounds. Every class you pass lets you make a new project: buy the materials, make it step by step, and it goes on your craft shelf. Sell everything on your shelf at the craft fair.
+
+New in 2.33.1: a black 1977 Pontiac Firebird Trans Am for everyone, with gold pinstripes, a gold firebird on the hood, T-tops and a 6.6 litre V8, and its own real engine sound. Find it in your Garage.
+
+New in 2.33.0: a new tab, Goals, Missions and Story (Ctrl+D). Daily goals: three new goals every day, $5,000 each and a $10,000 bonus for all three. Missions: longer jobs with a few parts, such as Hungry City or The Gig Economy, with big rewards. The achievement board: 25 achievements to unlock, each with a reward. Story lines: follow a built-in story (New in Town, Food Empire, Fresh Start), where each chapter asks you to do something in the game and some chapters let you choose what happens next, or write your own story chapter by chapter and then play it. Also new on the Food Delivery tab: Sona AI food delivery. Type what you feel like eating, such as "something spicy and cheap", pick a budget, and Sona AI picks the meal and sends a self-driving robot car or a delivery drone. Turn on "Sona AI orders when I am very hungry" and it feeds you by itself.
+
+Also new in 2.33.0: food comes to your front door. While your order is on the way you hear each step: the restaurant accepts it, the kitchen cooks it, the driver picks it up, and the driver is almost there. Then the doorbell rings. Answer the door (Ctrl+R) and you are told your order was successful, and you get your food. If you are away from home, the driver finds you. Every home now has bedrooms and bathrooms, more in bigger homes, and the grandest homes have a dining room, a home theater or a game room. The new tab Rooms, Front Door and Visitors (Ctrl+R) lists every room: walk into one, then take a nap, take a shower, brush your teeth and more. Invite a friend over and hear each step until they knock; answer the door, then chat, watch TV, share a snack, play a board game, listen to music or give a tour of your home. Now and then a friend drops by on their own.
+
+New in 2.32.1: the central server is its own program, Open World Central Server. Whoever has it can host the central server; ask them for its address.
+
+New in 2.32.0: you choose how to play with others. At the top of the Server tab (Ctrl+H), "How do you want to play?" has four choices: Play on my own, Host a server on my computer, Connect to the central Open World server, or Join a friend's server. Use Tab to reach them and the arrow keys to choose. The game remembers your choice and plays that way every time it starts. If the central or friend's server cannot be reached, the game tries again every minute. The central server's address goes in "Central server address".
+
+New in 2.31.0: your server hosts your other apps and games too. On the Server tab, the list "Apps and games to host" shows every app on this computer that has a web version, such as Sona Cafe, Sona Finance and the Time For Gold Bible. Check the ones you want (Space checks or unchecks). While your server runs, they are on its web page, and anyone who opens the server's address in a web browser can use them. Each app keeps its own saved progress. Add a folder hosts any other web app. Always Talking With Sona can be shared too, on port 8471.
+
+New in 2.30.0: play together on a server. On the new Server tab (Ctrl+H), press Start hosting to run an Open World server on your computer, and the game tells you the address. Others type that address in "Server address to join" and press Join. Everyone on the server sees who is online on the Friends tab, hears when someone comes online, can text each other on the Bank and Phone tab, and friend requests go to the real person, who answers them. The server also has a web page for blind and sighted people, with who is online and how to join. It can run on its own, with no game window: open-world-server.
 
 New in 2.29.5: no more crashes in the mall. Every sound effect used to stay in memory after it finished, keeping two open files. After about 500 sounds, such as a walk past the shop bells, the game ran out of open files and crashed. Finished sounds are now freed.
 
@@ -1589,21 +1633,26 @@ row:selected, row:focus { background-color: #0000aa; }
 # Money every player starts with ($50,000 minimum). The makers of the game get more.
 STARTING_MONEY = 50000
 DEVELOPERS = ("josh", "joshua", "carol", "chase", "kevin")
-DEVELOPER_MONEY, PLAYER_MONEY = 2365946, 50467.49
+DEVELOPER_MONEY, PLAYER_MONEY = 800_000_000, 50467.49
+# 2.38.0: every developer gets $800,000,000 once, also when they already had a game going.
+DEV_GRANT_FLAG = "dev_grant_800m"
 
 
 def grant_money(d):
-    if not d["driver"].strip() or d.get("grant"):
+    if not d["driver"].strip():
         return ""
     dev = d["driver"].split()[0].lower() in DEVELOPERS
     if dev:
+        if d.get(DEV_GRANT_FLAG):
+            return ""
         d["money"] += DEVELOPER_MONEY
-    else:
-        topup = max(0.0, round(PLAYER_MONEY - d["money"], 2)) if d["money"] >= STARTING_MONEY else PLAYER_MONEY
-        d["money"] = round(d["money"] + topup, 2)
+        d["grant"] = d[DEV_GRANT_FLAG] = True
+        return f"You are a developer of this game, so you were given ${DEVELOPER_MONEY:,}. "
+    if d.get("grant"):
+        return ""
+    topup = max(0.0, round(PLAYER_MONEY - d["money"], 2)) if d["money"] >= STARTING_MONEY else PLAYER_MONEY
+    d["money"] = round(d["money"] + topup, 2)
     d["grant"] = True
-    if dev:
-        return "You are a developer of this game, so you were given $2,365,946. "
     return "You were given $50,467.49 to spend. "
 
 
@@ -1710,6 +1759,9 @@ def load_save():
     market.ensure(data)
     gas_station.ensure(data)
     vape_shop.ensure(data)
+    goals_story.ensure(data)             # 2.33.0: goals, missions, achievements and stories
+    home_visits.ensure(data)             # 2.33.0: rooms, the front door and friends who visit
+    crafts.ensure(data)                  # 2.34.0: the Craft Center
     cleaning_jobs.migrate(data)          # 2.29.3: pool jobs became water filtration jobs
     cafe_market.ensure_home_cook(data)   # 2.28.2: the cafe counter became home cooking
     return data
@@ -1773,7 +1825,19 @@ def load_players(driver_name, city, truck_name):
             os.replace(PLAYERS_FILE + ".tmp", PLAYERS_FILE)
         except OSError:
             pass
-    return [p for p in by_name.values() if p["name"] != driver_name]
+    return _with_server_players([p for p in by_name.values() if p["name"] != driver_name], driver_name)
+
+
+# 2.30.0: players on the Open World server you joined (Server tab, Ctrl+H). Filled by ServerPages.
+SERVER_PLAYERS = []
+
+
+def _with_server_players(players, me=""):
+    """Add the players on your server; a server player replaces a player of the same name here."""
+    if not SERVER_PLAYERS:
+        return players
+    names = {p["name"] for p in SERVER_PLAYERS}
+    return [p for p in players if p["name"] not in names] + [dict(p) for p in SERVER_PLAYERS if p["name"] != me]
 
 
 def everyone_joined(driver_name=""):
@@ -1785,6 +1849,7 @@ def everyone_joined(driver_name=""):
         roster = []
     names = {p["name"] for p in roster}
     roster += [p for p in DEFAULT_PLAYERS if p["name"] not in names]
+    roster = _with_server_players(roster) if SERVER_PLAYERS else roster
     return sorted(roster, key=lambda p: (p.get("joined") or "0000", p["name"]))
 
 
@@ -2402,6 +2467,8 @@ world_more.extend_vehicles(TRUCKS)
 rides_food.extend_vehicles(TRUCKS)
 # 2.25.0: 8 electric vehicles (always after the free cars, so saves keep their numbers).
 market.extend_vehicles(TRUCKS)
+# 2.33.1: a black 1977 Pontiac Trans Am for everyone (at the very end, so saves keep their numbers).
+rides_food.extend_late(TRUCKS)
 # 2.29.0: Aqua Sona and Sona Cleaning Services, cleaning jobs with their own tab.
 cleaning_jobs.merge_into_game(sys.modules[__name__], city_life)
 # 2.29.1: jobs at the Vape Shop and the coffee shops.
@@ -4307,6 +4374,8 @@ class CityLifePages:
         ok, msg, reply = city_life.send_text(MESSAGES_FILE, self.data.get("driver", ""), to, self.text_entry.get_text(), regulars)
         if not ok:
             return self.say(msg)
+        if self.is_server_player(to):
+            self.server_text(to, self.text_entry.get_text())    # 2.30.0: it goes to their computer too
         self.text_entry.set_text("")
         ph = self.data["phone"]
         ph.setdefault("messages", []).insert(0, f"You to {to}: {msg}")
@@ -4319,7 +4388,8 @@ class CityLifePages:
                 self.sound.later(1500, lambda: self.sound.effect_named("phone_text", 0.7))
         self.save()
         self.refresh_bank_phone()
-        self.say(msg + (f" {to} texted back: {reply}" if reply else f" {to} will see it the next time they play."))
+        self.say(msg + (f" {to} texted back: {reply}" if reply else (f" It is on its way to {to}." if self.is_server_player(to)
+                                                                  else f" {to} will see it the next time they play.")))
         return True
 
     def read_player_texts(self):
@@ -5536,6 +5606,7 @@ class DailyLifePages:
         self.task = None
         lab.set_text(f"Done: {t['title']}.")
         msg = self.task_done_cb(t)
+        self.track("task")
         self.save()
         self.refresh_all()
         self.say(f"{st['done']} {msg}")
@@ -5603,7 +5674,7 @@ class DailyLifePages:
                 self.sound.later(6500, lambda: self.sound.engine(0, 0, False, kind))
                 self.sound.later(6600, self.sound.air_brake)
             self.say(f"You pull out and drive {km:.1f} km to {job['to']}.")
-            GLib.timeout_add(6800, lambda: (self._arrive(job, 0, 0) and False))
+            GLib.timeout_add(6800, lambda: (self.track("trip"), self._arrive(job, 0, 0)) and False)
             return True
         self.trip = Trip(job, self.truck_stats(), self.data["settings"], self.data["fuel"])
         self.trip.rain = False if random.random() < 0.7 else self.trip.rain
@@ -5818,6 +5889,7 @@ class DailyLifePages:
             self.sound.scene("gym_ambience", 0.18, loop=True)
 
         def done(_t, eq=eq):
+            self.track("gym")
             return daily_life.finish_workout(self.data, eq, self.data["life"])
 
         self._start_task("gym", daily_life.workout_task(eq), done, intro=f"You step onto the {eq['name'].lower()}.")
@@ -5846,7 +5918,96 @@ class DailyLifePages:
         ])
         self._task_area(box, "kitchen", "Cooking in progress")
         self.build_cafe_section(box)    # 2.28.2: Cook for Yourself and Your Family
+        self.build_cookschool(box)      # 2.35.0: cooking classes
         return sc_win
+
+    # ---- 2.35.0: cooking classes on the Kitchen tab --------------------------------
+    def build_cookschool(self, box):
+        self._heading(box, "Cooking classes: learn a cuisine from a real chef, three classes each:")
+        self.cook_classes = self._list(box, "Cooking classes", "Choose a cuisine, then press Enter or Take the next cooking class",
+                                       150, self.cookschool_class)
+        self.cook_classes.connect("row-selected", self._cookschool_selected)
+        self._button_row(box, [("Take the next cooking class", "Pay for the next class and cook along step by step",
+                                self.cookschool_class)])
+        self._task_area(box, "cookschool", "Cooking class in progress")
+        self._heading(box, "Dishes you learned to cook:")
+        self.cook_dishes = self._list(box, "Dishes you can cook", "Choose a dish, then press Enter or Cook this dish", 90,
+                                      self.cookschool_cook)
+        self._button_row(box, [("Cook this dish", "Buy the ingredients and cook it step by step. You eat it, and the leftovers go in the fridge",
+                                self.cookschool_cook)])
+
+    def _cookschool_selected(self, _l, _r):
+        if getattr(self, "_cook_filling", False):
+            return
+        self._refresh_cook_dishes()
+        self._section_sound("cook_timer")
+
+    def _cuisine(self):
+        row = self.cook_classes.get_selected_row()
+        return crafts.COOKING[row.get_index() if row is not None else 0]
+
+    def refresh_cookschool(self):
+        if not hasattr(self, "cook_classes"):
+            return
+        self._cook_filling = True
+        try:
+            self._fill_list(self.cook_classes, crafts.cooking_rows(self.data))
+        finally:
+            self._cook_filling = False
+        self._refresh_cook_dishes()
+
+    def _refresh_cook_dishes(self):
+        c = self._cuisine()
+        dishes = crafts.project_choices(self.data, c["id"])
+        self._fill_list(self.cook_dishes, [f"{name}: ingredients ${crafts.MATERIALS[lv]}." for lv, name in dishes]
+                        or [f"Pass the Beginner {c['name']} class to cook your first dish."])
+
+    def cookschool_class(self):
+        if getattr(self, "task", None) is not None:
+            return self.say("Finish what you are doing first, or press Escape to stop it.")
+        c = self._cuisine()
+        ok, msg, title, steps = crafts.start_class(self.data, c["id"])
+        if not ok:
+            return self.say(msg)
+        if self.snd():
+            self.sound.scene("room_kitchen", 0.2, loop=True)
+
+        def done(_t, cid=c["id"]):
+            text = crafts.finish_class(self.data, cid)
+            self.track("cook")
+            if self.snd():
+                self.sound.later(400, self.sound.fanfare)
+            return text
+        self.save()
+        self.refresh_cookschool()
+        self._start_task("cookschool", daily_life.new_task("cookschool", c["id"], title, steps), done, intro=msg)
+        return True
+
+    def cookschool_cook(self):
+        if getattr(self, "task", None) is not None:
+            return self.say("Finish what you are doing first, or press Escape to stop it.")
+        c = self._cuisine()
+        dishes = crafts.project_choices(self.data, c["id"])
+        if not dishes:
+            return self.say(f"Take the Beginner {c['name']} class first.")
+        row = self.cook_dishes.get_selected_row()
+        lv = dishes[row.get_index() if row is not None and row.get_index() < len(dishes) else 0][0]
+        ok, msg, title, steps = crafts.start_project(self.data, c["id"], lv)
+        if not ok:
+            return self.say(msg)
+        if self.snd():
+            self.sound.scene("room_kitchen", 0.2, loop=True)
+
+        def done(_t, cid=c["id"], lv=lv):
+            text = crafts.finish_dish(self.data, cid, lv)
+            self.track("cook")
+            if self.snd():
+                self.sound.later(400, lambda: self.sound.effect_named("eat_meal", 0.6))
+            return text
+        self.save()
+        self.refresh_cookschool()
+        self._start_task("cookschool", daily_life.new_task("cookschool", c["id"], title, steps), done, intro=msg)
+        return True
 
     def _meal(self):
         return daily_life.MEALS[max(0, self.meal_combo.get_active())] if hasattr(self, "meal_combo") else "breakfast"
@@ -5854,6 +6015,7 @@ class DailyLifePages:
     def refresh_kitchen(self):
         if not hasattr(self, "recipe_list"):
             return
+        self.refresh_cookschool()
         dl = self._daily()
         now = daily_life.game_now(self.data)
         self.kitchen_title.set_text(f"Kitchen  -  {daily_life.time_words(now)}, {daily_life.meal_for_time(now)} time")
@@ -5875,6 +6037,7 @@ class DailyLifePages:
             self.sound.scene("room_kitchen", 0.2, loop=True)
 
         def done(_t, r=r):
+            self.track("cook")
             return daily_life.finish_meal(self.data, r, self.data["life"]) + self._paid_note()
 
         self._start_task("kitchen", daily_life.cook_task(r), done, intro=f"Let's make {r['name'].lower()}.")
@@ -7469,7 +7632,718 @@ class CafeMarketPages:
         self.say(f"{v['name']}. {v['about']} {deal}")
 
 
-class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, DailyLifePages, FunPages, CityLifePages, Gtk.ApplicationWindow):
+# --------------------------------------------------------------------------
+# 2.30.0 Server: host an Open World server inside the game, or join one, so
+# players on different computers see each other online, text each other and
+# send real friend requests. The server itself is ow_server.py (no GTK); the
+# network calls are in ow_net.py and never make the window wait.
+# --------------------------------------------------------------------------
+SERVER_SYNC_SECONDS = 10
+SERVER_RETRY_SECONDS = 60       # 2.32.0: try the central or friend's server again after this
+
+
+class ServerPages:
+    """The Server tab (Ctrl+H). Mixed into TruckWindow."""
+
+    def _srv(self):
+        s = self.data.setdefault("server", {})
+        s.setdefault("url", "")
+        s.setdefault("key", ow_net.new_key())
+        s.setdefault("host", False)
+        s.setdefault("port", ow_server.DEFAULT_PORT)
+        s.setdefault("host_name", "")
+        s.setdefault("since", {})
+        s.setdefault("names", [])
+        s.setdefault("last_address", "")
+        s.setdefault("apps", {})            # 2.31.0: folder -> host it (True/False); new apps are hosted
+        s.setdefault("app_folders", [])     # folders added with "Add a folder"
+        s.setdefault("programs", {})        # program id -> share it
+        # 2.32.0: how you want to play: alone, host (your computer), central or friend.
+        s.setdefault("mode", "host" if s["host"] else ("friend" if s["url"] else "alone"))
+        s.setdefault("central", "")         # the central server's address, if you typed one
+        return s
+
+    def is_server_player(self, name):
+        if not getattr(self, "server_link", None):
+            return False
+        return name in {p["name"] for p in SERVER_PLAYERS} or name in self._srv()["names"]
+
+    # ---- the page -----------------------------------------------------------
+    def build_server(self):
+        self.server_link = None
+        self.server_host = None
+        self._server_timer = 0
+        self._server_lost = False
+        sc_win, box = self._page_box("server_title", "server_info")
+        self.server_title.set_text("Server: Play Together")
+        self.server_info.set_text(
+            "Play Open World with people on other computers. You choose how: host a server on your own "
+            "computer, or connect to the central Open World server, or join a friend's server. On a server "
+            "you see who is online, you can text each other on the Bank and Phone tab, and friend requests "
+            "go to the real person, who answers them. The server also has a web page that shows who is "
+            "online, how to join, and the apps and games it hosts.")
+        self._build_play_mode(box)
+
+        self._heading(box, "Host a server on this computer")
+        row = Gtk.Box(spacing=8)
+        lab = Gtk.Label.new_with_mnemonic("Server name:")
+        self.server_name_entry = Gtk.Entry(max_length=60, hexpand=True)
+        lab.set_mnemonic_widget(self.server_name_entry)
+        name_widget(self.server_name_entry, "Server name", "The name other players see")
+        row.pack_start(lab, False, False, 0)
+        row.pack_start(self.server_name_entry, True, True, 0)
+        box.pack_start(row, False, False, 0)
+        row = Gtk.Box(spacing=8)
+        lab = Gtk.Label.new_with_mnemonic("Port number:")
+        self.server_port_spin = Gtk.SpinButton.new_with_range(1024, 65535, 1)
+        lab.set_mnemonic_widget(self.server_port_spin)
+        name_widget(self.server_port_spin, "Port number", f"Usually {ow_server.DEFAULT_PORT}. Change it only if "
+                                                         "another program uses that port")
+        row.pack_start(lab, False, False, 0)
+        row.pack_start(self.server_port_spin, False, False, 0)
+        box.pack_start(row, False, False, 0)
+        self.server_host_buttons = self._button_row(box, [
+            ("Start hosting", "Start your own Open World server, so others can join you", self.start_hosting),
+            ("Stop hosting", "Stop your server. Everyone on it is disconnected", self.stop_hosting),
+            ("Say the address", "Hear the address others type to join your server", self.say_server_address),
+            ("Copy the address", "Copy your server's address, to paste it in an email or a text", self.copy_server_address),
+            ("Open the web page", "Open your server's web page in your web browser", self.open_server_page),
+        ])
+        self.server_host_label = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        self.server_host_label.set_can_focus(True)
+        name_widget(self.server_host_label, "Your server")
+        box.pack_start(self.server_host_label, False, False, 0)
+
+        self._build_server_apps(box)
+
+        self._heading(box, "Join a server")
+        row = Gtk.Box(spacing=8)
+        lab = Gtk.Label.new_with_mnemonic("Server address to join:")
+        self.server_addr_entry = Gtk.Entry(hexpand=True, activates_default=False)
+        self.server_addr_entry.set_placeholder_text("for example 192.168.1.20:8475")
+        lab.set_mnemonic_widget(self.server_addr_entry)
+        name_widget(self.server_addr_entry, "Server address to join",
+                    "Type the address the host gave you, then press Enter or Join")
+        self.server_addr_entry.connect("activate", lambda _e: self.join_server())
+        row.pack_start(lab, False, False, 0)
+        row.pack_start(self.server_addr_entry, True, True, 0)
+        box.pack_start(row, False, False, 0)
+        self._button_row(box, [
+            ("Join", "Join the server at this address", self.join_server),
+            ("Leave the server", "Leave the server and play on your own again", self.leave_server),
+            ("Who is online?", "Hear who is online on the server", self.say_server_players),
+        ])
+        self.server_join_label = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        self.server_join_label.set_can_focus(True)
+        name_widget(self.server_join_label, "Server connection")
+        box.pack_start(self.server_join_label, False, False, 0)
+        self.server_list_title = self._heading(box, "Players on the server:")
+        self.server_list = self._list(box, "Players on the server", "Everyone who has joined this server, "
+                                      "online players first. Use the Friends tab to send a friend request.", 180,
+                                      self.say_server_players)
+        self._heading(box, "Good to know")
+        tips = Gtk.Label(xalign=0, wrap=True, selectable=True, label=(
+            "Players on the same Wi-Fi or network can join with the address shown above. Their computer's "
+            "firewall must let the game out, and the host's firewall must let the port in. To play with "
+            "people anywhere on the internet, the server must run on a computer the internet can reach, "
+            "for example with: open-world-server --port 8475 --name \"My Server\". "
+            "Each player name can be used by only one person on a server. Your game, money and things stay "
+            "on your own computer; the server only knows your name, city, vehicle, what you are doing, "
+            "your texts and your friend requests."))
+        box.pack_start(tips, False, False, 0)
+        self.refresh_server()
+        return sc_win
+
+    def refresh_server(self):
+        if not hasattr(self, "server_host_label"):
+            return
+        s = self._srv()
+        self.server_mode_label.set_text(self._mode_words())
+        if not self.server_name_entry.get_text():
+            self.server_name_entry.set_text(s["host_name"] or f"{self.data.get('driver') or 'My'}'s Open World Server")
+        if not self.server_host:
+            self.server_port_spin.set_value(s["port"])
+        if not self.server_addr_entry.get_text() and s.get("last_address"):
+            self.server_addr_entry.set_text(s["last_address"])
+        if self.server_host:
+            addrs = self.server_host.addresses()
+            self.server_host_label.set_text(
+                f"Your server \"{self.server_host.httpd.name}\" is running. Others join with this address: "
+                + " or ".join(addrs) + ". You are on it too. " + self._hosting_words())
+        else:
+            self.server_host_label.set_text("Your server is not running. Press Start hosting to start it.")
+        if self.server_link:
+            on = [p for p in SERVER_PLAYERS if p.get("online")]
+            state = (" The connection was lost; the game keeps trying." if self._server_lost else "")
+            self.server_join_label.set_text(
+                f"You are on the server at {self.server_link.url}. {len(on)} of {len(SERVER_PLAYERS)} "
+                f"players online.{state}")
+        else:
+            self.server_join_label.set_text("You are not on a server. You play on your own.")
+        me = self.data.get("driver", "")
+        self.server_list_title.set_text(f"Players on the server ({len(SERVER_PLAYERS)}):")
+        self._fill_list(self.server_list, [
+            f"{p['name']}{' (you)' if p['name'] == me else ''}, "
+            + ("online" if p.get("online") else "offline") + f", in {p['city']}, driving {p['vehicle']}. {p['status']}"
+            for p in SERVER_PLAYERS] or ["Nobody yet. Join or host a server."])
+
+    # ---- hosting ------------------------------------------------------------
+    def start_hosting(self, quiet=False):
+        self._set_mode("host")
+        if self.server_host:
+            return self.say("Your server is already running. " + self._address_words())
+        s = self._srv()
+        name = " ".join(self.server_name_entry.get_text().split()) or "Open World Server"
+        port = int(self.server_port_spin.get_value())
+        try:
+            self.server_host = ow_server.Host(os.path.join(DATA_DIR, "server"), port, name)
+        except OSError as e:
+            s["host"] = False
+            self.save()
+            return self.say(f"The server could not start on port {port}. Another program may be using it; "
+                            f"choose another port number. ({e.strerror or e})")
+        s.update(host=True, port=port, host_name=name)
+        self.save()
+        if self.snd():
+            self.sound.effect_named("notification", 0.6)
+        self.notify(f"Your server \"{name}\" is running.", None)
+        self.apply_server_apps(quiet=True)
+        self.say(f"Your server is running. {self._hosting_words()} {self._address_words()} Joining it now.")
+        self.join_server(f"http://127.0.0.1:{self.server_host.port}", quiet=quiet)
+        self.refresh_server()
+
+    def stop_hosting(self):
+        if not self.server_host:
+            return self.say("Your server is not running.")
+        if self.server_link and self.server_link.url.startswith("http://127.0.0.1:"):
+            self.leave_server(quiet=True)
+        self.server_host.stop()
+        self.server_host = None
+        self._srv()["host"] = False
+        if self._srv()["mode"] == "host":
+            self._set_mode("alone")
+        self.save()
+        self.refresh_server()
+        self.say("Your server is stopped. Players on it can no longer reach it.")
+
+    def _address_words(self):
+        if not self.server_host:
+            return "Your server is not running."
+        addrs = self.server_host.addresses()
+        return "Others join with " + " or ".join(ow_net.spoken_address(a) for a in addrs) + "."
+
+    def say_server_address(self):
+        if not self.server_host:
+            return self.say("Your server is not running. Press Start hosting first.")
+        self.say(self._address_words() + " On their Server tab, they type it in Server address to join, "
+                 "then press Join.")
+
+    def copy_server_address(self):
+        if not self.server_host:
+            return self.say("Your server is not running. Press Start hosting first.")
+        addr = self.server_host.addresses()[0]
+        Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(addr, -1)
+        self.say(f"Copied {addr}. You can paste it with Ctrl+V.")
+
+    def open_server_page(self):
+        url = (self.server_host and f"http://127.0.0.1:{self.server_host.port}/") or \
+              (self.server_link and self.server_link.url + "/")
+        if not url:
+            return self.say("Host or join a server first.")
+        try:
+            Gtk.show_uri_on_window(self, url, Gdk.CURRENT_TIME)
+            self.say("Opening the server's web page in your web browser.")
+        except GLib.Error as e:
+            self.say(f"The web browser could not open. The page is at {url}. ({e.message})")
+
+    # ---- joining ------------------------------------------------------------
+    def _me_now(self):
+        if self.trip:
+            doing = f"Driving to {self.trip.job.get('to', 'a new town')}"
+        elif self.data["law"].get("in_jail"):
+            doing = "In jail"
+        elif self.data["home"].get("inside"):
+            doing = "At home"
+        else:
+            doing = f"Out and about in {self.data.get('city', 'town')}"
+        return {"city": self.data.get("city", "Maple Ridge"), "vehicle": self.truck_def()[0], "status": doing}
+
+    def join_server(self, address=None, quiet=False):
+        if address is None:
+            self._set_mode("friend")         # the Join button: a friend's server
+        me = self.data.get("driver", "")
+        if not me:
+            return self.say("Choose your player name first.")
+        typed = address or self.server_addr_entry.get_text()
+        url = ow_net.normalize(typed)
+        if not url:
+            return self.say("Type the server's address first, for example 192.168.1.20:8475.")
+        if self.server_link:
+            self.leave_server(quiet=True)
+        s = self._srv()
+        link = ow_net.Link(url, me, s["key"], GLib.idle_add)
+        if not quiet:
+            self.say(f"Joining the server at {url}...")
+
+        mode = self._srv()["mode"]
+
+        def done(res, err):
+            if err:
+                self.say(f"Could not join. {err}" + (" The game tries again every minute."
+                                                     if mode in ("central", "friend") else ""))
+                self.refresh_server()
+                if mode in ("central", "friend"):
+                    GLib.timeout_add_seconds(SERVER_RETRY_SECONDS, self._server_retry, mode, url)
+                return False
+            self.server_link = link
+            self._server_lost = False
+            s["url"] = url
+            if not address:
+                s["last_address"] = typed.strip()
+            self.save()
+            if self.snd():
+                self.sound.effect_named("friend_accept", 0.6)
+            self.notify(f"You joined the server \"{res.get('name', url)}\".", None)
+            if not quiet:
+                self.say(f"You joined \"{res.get('name', url)}\". Players on it now see you online, "
+                         "and you can text them and be friends.")
+            if self._server_timer:
+                GLib.source_remove(self._server_timer)
+            self._server_timer = GLib.timeout_add_seconds(SERVER_SYNC_SECONDS, self.server_sync)
+            self.server_sync()
+            self.refresh_server()
+            return False
+        link.call("/api/hello", dict(self._me_now()), done)
+
+    def leave_server(self, quiet=False):
+        if not self.server_link:
+            if not quiet:
+                self.say("You are not on a server.")
+            return
+        link, self.server_link = self.server_link, None
+        link.call("/api/bye", {})
+        if self._server_timer:
+            GLib.source_remove(self._server_timer)
+            self._server_timer = 0
+        SERVER_PLAYERS.clear()
+        s = self._srv()
+        s["url"] = ""
+        s["names"] = []
+        self.save()
+        self.refresh_server()
+        if hasattr(self, "friends_list"):
+            self.refresh_friends()
+        if not quiet:
+            self._set_mode("alone")
+            self.say("You left the server. You play on your own again.")
+
+    def server_resume(self):
+        """When the game starts, play the way you chose: host, the central server or a friend's."""
+        s = self._srv()
+        if s["mode"] == "host":
+            self.start_hosting(quiet=True)
+        elif s["mode"] == "central":
+            if self.central_address():
+                self.join_server(self.central_address(), quiet=True)
+        elif s["mode"] == "friend" and (s["url"] or s["last_address"]):
+            self.join_server(s["url"] or s["last_address"], quiet=True)
+        return False
+
+    def _server_retry(self, mode, url):
+        if self.server_link is None and self._srv()["mode"] == mode and self.data.get("driver"):
+            self.join_server(url, quiet=True)
+        return False
+
+    # ---- 2.32.0: how do you want to play? -----------------------------------
+    PLAY_MODES = [
+        ("alone", "Play on my own", "No server. Only the players made by the game."),
+        ("host", "Host a server on my computer", "Your computer is the server. Others join with its address."),
+        ("central", "Connect to the central Open World server",
+         "Play with everyone on the central server, without hosting anything yourself."),
+        ("friend", "Join a friend's server", "Type the address your friend gives you."),
+    ]
+
+    def central_address(self):
+        return ow_net.normalize(self._srv()["central"] or ow_net.CENTRAL_SERVER)
+
+    def _build_play_mode(self, box):
+        self._heading(box, "How do you want to play?")
+        self._mode_quiet = True
+        self.server_mode_radios = {}
+        group = None
+        for mode, label, tip in self.PLAY_MODES:
+            r = Gtk.RadioButton.new_with_mnemonic_from_widget(group, label)
+            group = group or r
+            name_widget(r, label.replace("_", ""), tip)
+            r.connect("toggled", lambda b, m=mode: b.get_active() and not self._mode_quiet and self.set_play_mode(m))
+            self.server_mode_radios[mode] = r
+            box.pack_start(r, False, False, 0)
+        self._mode_quiet = True
+        self.server_mode_radios[self._srv()["mode"]].set_active(True)
+        self._mode_quiet = False
+        row = Gtk.Box(spacing=8)
+        lab = Gtk.Label.new_with_mnemonic("Central server address:")
+        self.central_entry = Gtk.Entry(hexpand=True)
+        self.central_entry.set_text(self._srv()["central"] or ow_net.CENTRAL_SERVER)
+        self.central_entry.set_placeholder_text("for example https://openworld.example.com")
+        lab.set_mnemonic_widget(self.central_entry)
+        name_widget(self.central_entry, "Central server address",
+                    "The address of the central Open World server. Ask the person who runs Open World Central Server. "
+                    "Press Enter to connect")
+        self.central_entry.connect("activate", lambda _e: self.use_central_address())
+        row.pack_start(lab, False, False, 0)
+        row.pack_start(self.central_entry, True, True, 0)
+        box.pack_start(row, False, False, 0)
+        self.server_mode_label = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        self.server_mode_label.set_can_focus(True)
+        name_widget(self.server_mode_label, "How you play now")
+        box.pack_start(self.server_mode_label, False, False, 0)
+
+    def _set_mode(self, mode):
+        """Remember the choice and show it, without starting anything."""
+        s = self._srv()
+        s["mode"] = mode
+        r = getattr(self, "server_mode_radios", {}).get(mode)
+        if r is not None and not r.get_active():
+            self._mode_quiet = True
+            r.set_active(True)
+            self._mode_quiet = False
+
+    def use_central_address(self):
+        s = self._srv()
+        typed = self.central_entry.get_text().strip()
+        if typed and not ow_net.normalize(typed):
+            return self.say("That is not a server address. It looks like https://openworld.example.com.")
+        s["central"] = typed
+        self.save()
+        if s["mode"] == "central" or typed:
+            return self.set_play_mode("central")
+        return None
+
+    def set_play_mode(self, mode):
+        s = self._srv()
+        if mode == "central":
+            typed = self.central_entry.get_text().strip()
+            if typed != (s["central"] or ow_net.CENTRAL_SERVER) and ow_net.normalize(typed):
+                s["central"] = typed
+        self._set_mode(mode)
+        self.save()
+        if mode == "alone":
+            if self.server_host:
+                self.stop_hosting()
+            self.leave_server(quiet=True)
+            self.say("You play on your own. No server.")
+        elif mode == "host":
+            if self.server_link and not self.server_link.url.startswith("http://127.0.0.1:"):
+                self.leave_server(quiet=True)
+            self.start_hosting()
+        elif mode == "central":
+            if self.server_host:
+                self.stop_hosting()
+                self._set_mode("central")
+            url = self.central_address()
+            if not url:
+                self.central_entry.grab_focus()
+                self.say("No central server address is set yet. Type it in Central server address and press "
+                         "Enter. Ask the person who runs Open World Central Server for it.")
+            elif not (self.server_link and self.server_link.url == url):
+                self.join_server(url)
+        elif mode == "friend":
+            if self.server_host:
+                self.stop_hosting()
+                self._set_mode("friend")
+            if self.server_addr_entry.get_text().strip():
+                self.join_server()
+            else:
+                self.server_addr_entry.grab_focus()
+                self.say("Type your friend's server address in Server address to join, then press Enter.")
+        self.refresh_server()
+        return True
+
+    def _mode_words(self):
+        s = self._srv()
+        mode = s["mode"]
+        if mode == "alone":
+            return "You play on your own. No server."
+        if mode == "host":
+            return ("You host a server on your computer." if self.server_host else
+                    "You chose to host a server on your computer, but it is not running.")
+        where = self.server_link.url if self.server_link else ""
+        if mode == "central":
+            if not self.central_address():
+                return "You chose the central server, but no central server address is set yet."
+            return (f"You are connected to the central server at {where}." if where else
+                    f"You chose the central server at {self.central_address()}, but you are not connected.")
+        return (f"You are on your friend's server at {where}." if where else
+                "You chose a friend's server, but you are not connected.")
+
+    def server_shutdown(self):
+        if getattr(self, "server_link", None):
+            self.server_link.call_now("/api/bye", {})
+            self.server_link = None
+        if getattr(self, "server_host", None):
+            self.server_host.stop()
+            self.server_host = None
+
+    # ---- checking in every 10 seconds --------------------------------------
+    def server_sync(self):
+        link = self.server_link
+        if not link:
+            self._server_timer = 0
+            return False
+        s = self._srv()
+        body = dict(self._me_now(), since=s["since"].get(link.url, 0))
+        link.sync(body, lambda res, err: self._server_synced(link, res, err))
+        return True
+
+    def _server_synced(self, link, res, err):
+        if link is not self.server_link:
+            return False
+        if err:
+            if not self._server_lost:
+                self._server_lost = True
+                self.say(f"Lost the connection to the server. The game keeps trying. {err}", urgent=False)
+                self.refresh_server()
+            return False
+        if self._server_lost:
+            self._server_lost = False
+            self.say("Connected to the server again.", urgent=False)
+        now = time.time()
+        SERVER_PLAYERS[:] = [{"name": p["name"], "city": p.get("city") or "Open World",
+                              "vehicle": p.get("vehicle") or "a car", "status": p.get("status") or "",
+                              "joined": p.get("joined") or today_str(), "online": bool(p.get("online")),
+                              "last_seen": now - float(p.get("seconds_ago", 0)), "server": True}
+                             for p in res.get("players", []) if isinstance(p, dict) and p.get("name")]
+        s = self._srv()
+        s["names"] = [p["name"] for p in SERVER_PLAYERS]
+        s["since"][link.url] = max(int(res.get("latest", 0)), s["since"].get(link.url, 0))
+        me = self.data.get("driver", "")
+        texts = [t for t in res.get("texts", []) if t.get("to") == me and t.get("from")]
+        if texts:
+            msgs = city_life.load_messages(MESSAGES_FILE)
+            msgs += [{"from": t["from"], "to": me, "text": str(t.get("text", ""))[:ow_server.MAX_TEXT],
+                      "time": t.get("time") or now, "read": False} for t in texts]
+            city_life.save_messages(MESSAGES_FILE, msgs)
+            last = texts[-1]
+            if not self.trip:
+                self.say(f"New text from {last['from']}: {last['text']}", urgent=False)
+            self.check_player_texts()
+        for ev in res.get("friends", []):
+            self._server_friend_news(ev.get("from", ""), ev.get("action", ""))
+        self.save()
+        self.refresh_server()
+        self.check_online_players()
+        if hasattr(self, "friends_list"):
+            self.refresh_friends()
+        return False
+
+    def _server_friend_news(self, name, action):
+        if not name:
+            return
+        fr = self.data["friend_requests"]
+        friends = self.data["friends"]
+        if action == "request":
+            if name in fr["sent"]:          # you both asked: you are friends
+                self.accept_sent_request(name)
+                self.server_friend(name, "accept")
+            elif name not in friends and name not in fr["received"]:
+                fr["received"].append(name)
+                self.notify(f"{name} sent you a friend request. Accept it on the Friends tab (Alt+F).",
+                            "friend_request")
+        elif action == "accept":
+            if name in fr["sent"]:
+                self.accept_sent_request(name)
+            elif name not in friends:
+                friends.append(name)
+                self.track("friend")
+                self.notify(f"You and {name} are now friends.", "friend_accept")
+        elif action == "decline":
+            if name in fr["sent"]:
+                fr["sent"].remove(name)
+                self.notify(f"{name} said no to your friend request.", None)
+
+    def server_text(self, to, text):
+        if self.server_link:
+            self.server_link.call("/api/text", {"to": to, "text": text},
+                                  lambda _r, err: err and self.say(f"Your text to {to} was not delivered. {err}"))
+
+    def server_friend(self, name, action):
+        if self.server_link:
+            self.server_link.call("/api/friend", {"to": name, "action": action},
+                                  lambda _r, err: err and self.say(f"The server did not get that. {err}"))
+
+    # ---- 2.31.0: other apps and games on your server ---------------------------
+    APP_ROOTS = ("~/Projects", "~/sona-education")
+
+    def _build_server_apps(self, box):
+        self._heading(box, "Apps and games to host")
+        self.server_apps_info = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.server_apps_info, False, False, 0)
+        self.server_apps_list = Gtk.ListBox()
+        self.server_apps_list.set_selection_mode(Gtk.SelectionMode.NONE)
+        name_widget(self.server_apps_list, "Apps and games to host",
+                    "Checked apps are on your server's web page while your server runs. Press Space to check or uncheck")
+        sc = Gtk.ScrolledWindow()
+        sc.set_min_content_height(220)
+        sc.add(self.server_apps_list)
+        box.pack_start(sc, False, True, 0)
+        self._button_row(box, [
+            ("Host all of them", "Check every app and game in the list", lambda: self.server_apps_all(True)),
+            ("Host none of them", "Uncheck every app and game in the list", lambda: self.server_apps_all(False)),
+            ("Add a folder", "Host another web app: choose a folder that has an index.html", self.server_add_folder),
+            ("Look for apps again", "Look again for apps with a web version on this computer", self.fill_server_apps),
+        ])
+        self.server_progs_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        box.pack_start(self.server_progs_box, False, False, 0)
+        self.fill_server_apps()
+
+    def found_server_apps(self):
+        s = self._srv()
+        roots = list(self.APP_ROOTS) + list(s["app_folders"])
+        return ow_apps.find_apps(roots)
+
+    def fill_server_apps(self):
+        s = self._srv()
+        self._server_found = self.found_server_apps()
+        for c in self.server_apps_list.get_children():
+            self.server_apps_list.remove(c)
+        for a in self._server_found:
+            chk = Gtk.CheckButton(label=a["name"])
+            chk.set_active(s["apps"].get(a["folder"], True))
+            name_widget(chk, a["name"], f"Host {a['name']}. Its folder is {a['folder']}")
+            chk.connect("toggled", lambda c, f=a["folder"], n=a["name"]: self._server_app_toggled(f, n, c.get_active()))
+            row = Gtk.ListBoxRow()
+            row.add(chk)
+            self.server_apps_list.add(row)
+        if not self._server_found:
+            row = Gtk.ListBoxRow()
+            row.add(Gtk.Label(label="No apps with a web version were found. Use Add a folder.", xalign=0))
+            self.server_apps_list.add(row)
+        self.server_apps_list.show_all()
+        for c in self.server_progs_box.get_children():
+            self.server_progs_box.remove(c)
+        self._server_progs = []
+        for prog in ow_apps.PROGRAMS:
+            if not (ow_apps.find_program(prog["command"], prog.get("also", ())) or ow_apps.answers(prog["local"])):
+                continue
+            self._server_progs.append(prog)
+            chk = Gtk.CheckButton(label=f"Share {prog['name']} too (on port {prog['share']})")
+            chk.set_active(s["programs"].get(prog["id"], True))
+            name_widget(chk, f"Share {prog['name']} too", prog["about"] + f" Other computers use port {prog['share']}.")
+            chk.connect("toggled", lambda c, p=prog: self._server_prog_toggled(p, c.get_active()))
+            self.server_progs_box.pack_start(chk, False, False, 0)
+        self.server_progs_box.show_all()
+        self._server_apps_words()
+        if getattr(self, "server_host", None):
+            self.apply_server_apps(quiet=True)
+        return len(self._server_found)
+
+    def _chosen_server_apps(self):
+        s = self._srv()
+        return [a for a in getattr(self, "_server_found", []) if s["apps"].get(a["folder"], True)]
+
+    def _server_apps_words(self):
+        chosen = len(self._chosen_server_apps())
+        self.server_apps_info.set_text(
+            f"{chosen} of {len(self._server_found)} apps and games are checked. While your server runs, they are "
+            "on its web page, where anyone who opens the server's address in a web browser can use them. "
+            "Each app keeps its own saved progress in that web browser.")
+
+    def _server_app_toggled(self, folder, name, on):
+        self._srv()["apps"][folder] = on
+        self.save()
+        self._server_apps_words()
+        if self.server_host:
+            self.apply_server_apps(quiet=True)
+        self.say(f"{name} {'will be' if on else 'will not be'} hosted." if not self.server_host else
+                 f"{name} is {'now' if on else 'no longer'} on your server.", urgent=False)
+
+    def _server_prog_toggled(self, prog, on):
+        self._srv()["programs"][prog["id"]] = on
+        self.save()
+        if not self.server_host:
+            return self.say(f"{prog['name']} {'will be' if on else 'will not be'} shared when your server runs.")
+        if on:
+            ok, msg = self.server_host.share_program(prog)
+        else:
+            self.server_host.unshare_program(prog["id"])
+            ok, msg = True, f"{prog['name']} is no longer shared."
+        self.refresh_server()
+        self.say(msg)
+
+    def server_apps_all(self, on):
+        s = self._srv()
+        for a in self._server_found:
+            s["apps"][a["folder"]] = on
+        self.save()
+        self.fill_server_apps()
+        self.say(f"{'Every' if on else 'No'} app and game is checked. {len(self._chosen_server_apps())} will be hosted.")
+
+    def server_add_folder(self):
+        dlg = Gtk.FileChooserDialog(title="Choose an app's web folder", transient_for=self,
+                                    action=Gtk.FileChooserAction.SELECT_FOLDER)
+        dlg.add_button("_Cancel", Gtk.ResponseType.CANCEL)
+        dlg.add_button("_Choose", Gtk.ResponseType.OK)
+        self.say("Choose the folder of an app's web version. It has a file called index.html.")
+        folder = dlg.get_filename() if dlg.run() == Gtk.ResponseType.OK else None
+        dlg.destroy()
+        if folder:
+            self.server_add_folder_path(folder)
+
+    def server_add_folder_path(self, folder):
+        found = ow_apps.find_apps([folder])
+        if not found:
+            return self.say("That folder has no index.html, and no app folders inside it.")
+        s = self._srv()
+        real = os.path.realpath(folder)
+        if real not in s["app_folders"]:
+            s["app_folders"].append(real)
+        for a in found:
+            s["apps"][a["folder"]] = True
+        self.save()
+        self.fill_server_apps()
+        self.say("Added " + ", ".join(a["name"] for a in found) + ".")
+        return True
+
+    def apply_server_apps(self, quiet=False):
+        """Give the running server the checked apps, and share the checked programs."""
+        if not self.server_host:
+            return
+        hosted = self.server_host.set_apps(self._chosen_server_apps())
+        s = self._srv()
+        msgs = []
+        for prog in getattr(self, "_server_progs", []):
+            if s["programs"].get(prog["id"], True):
+                ok, msg = self.server_host.share_program(prog)
+                if not ok:
+                    msgs.append(msg)
+            else:
+                self.server_host.unshare_program(prog["id"])
+        self.refresh_server()
+        if msgs:
+            self.say(" ".join(msgs), urgent=False)
+        elif not quiet:
+            self.say(f"Your server hosts {len(hosted)} apps and games.")
+
+    def _hosting_words(self):
+        if not self.server_host:
+            return ""
+        n = len(self.server_host.httpd.apps.list())
+        progs = [p["name"] for p in self.server_host.httpd.programs]
+        return (f"It hosts {n} {'app or game' if n == 1 else 'apps and games'}"
+                + (f", and shares {', '.join(progs)}" if progs else "") + ". Open the web page to see them.")
+
+    def say_server_players(self):
+        if not self.server_link:
+            return self.say("You are not on a server. Join or host one on this tab.")
+        me = self.data.get("driver", "")
+        on = [p["name"] + (" (you)" if p["name"] == me else "") for p in SERVER_PLAYERS if p.get("online")]
+        off = len(SERVER_PLAYERS) - len(on)
+        self.say((f"Online on the server: {', '.join(on)}." if on else "Nobody is online on the server.")
+                 + (f" {off} more {'player is' if off == 1 else 'players are'} offline." if off else ""))
+
+
+class TruckWindow(ServerPages, CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, DailyLifePages, FunPages, CityLifePages, Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title=APP_NAME)
         self.set_default_size(980, 760)
@@ -7534,18 +8408,28 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             ("fleamarket", "Flea Markets and Antique Stores (Ctrl+B)", self.build_fleamarket),
             ("mechanic", "Mechanic (_9)", self.build_mechanic),
             ("delivery", "Food De_livery, Uber & Lyft", self.build_delivery),
-            ("home", "H_ome", lambda: self._wrap_home(self.build_home())), ("office", "Home Office (Ctrl+O)", self.build_office),
+            ("home", "H_ome", lambda: self._wrap_home(self.build_home())),
+            ("rooms", "Rooms, Front Door and Visitors (Ctrl+R)", self.build_rooms),
+            ("office", "Home Office (Ctrl+O)", self.build_office),
             ("cleaning", "Aqua Sona and Sona Cleaning Services (Ctrl+U)", self.build_cleaning),
             ("kitchen", "Kitchen (_X)", self.build_kitchen), ("gym", "Gym (_0)", self.build_gym),
             ("store", "Stor_e", self.build_store),
             ("mall", "M_all", self.build_mall), ("combat", "_Combat", self.build_combat),
             ("friends", "_Friends", self.build_friends),
+            ("server", "Server: Play Together (Ctrl+H)", self.build_server),
             ("notifications", "_Notifications", self.build_notifications),
             ("streak", "Daily Strea_k", self.build_streak),
+            ("goals", "Goals, Missions and Story (Ctrl+D)", self.build_goals),
+            ("dailygoals", "Daily Goals (Ctrl+Shift+G)", self.build_daily_goals),
+            ("mustdo", "Must Do Today (Ctrl+Shift+D)", self.build_must_do),
+            ("dailymissions", "Daily Missions (Ctrl+Shift+M)", self.build_daily_missions),
+            ("dailyach", "Daily Achievements (Ctrl+Shift+A)", self.build_daily_ach),
             ("pregnancy", "Pregnanc_y", self.build_pregnancy),
             ("build", "Build Your O_wn Home or Farm", self.build_build),
             ("pets", "Pets, Shelter & _Vet", self.build_pets),
             ("classes", "Classes: A_rchery and College", self.build_classes),
+            ("crafts", "Craft Center: Learn Crafts (Ctrl+I)", self.build_crafts),
+            ("bowling", "Bowling Alley (Ctrl+Shift+B)", self.build_bowling),
             ("journal", "Daily Journal and Life (_Q)", self.build_journal),
             ("family", "Family and Joint Banking (_7)", self.build_family),
             ("children", "Children (Ctrl+K)", self.build_children),
@@ -7584,6 +8468,10 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             self.new_jobs()
         self.refresh_all()
         GLib.idle_add(self.first_run)
+        GLib.idle_add(self.server_resume)
+        self._ai_busy_until = 0
+        GLib.timeout_add_seconds(60, self.ai_auto_watch)
+        GLib.timeout_add_seconds(60, self.visit_watch)
 
     # ---- general helpers -------------------------------------------------
     def apply_style(self):
@@ -8287,6 +9175,35 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         self.food_list = self._list(box, "Menu", "Choose something to eat, then press Enter or Order delivery",
                                     140, self.order_food)
         self._button_row(box, [("_Order delivery", "Pay, and a driver brings it to your door", self.order_food)])
+        # 2.33.0: Sona AI food delivery
+        self._heading(box, "Sona AI food delivery: say what you feel like, and the AI picks and sends it:")
+        crow = Gtk.Box(spacing=8)
+        clab = Gtk.Label.new_with_mnemonic("What do you feel _like eating?")
+        self.ai_craving = Gtk.Entry()
+        self.ai_craving.set_placeholder_text("For example: something spicy and cheap")
+        clab.set_mnemonic_widget(self.ai_craving)
+        name_widget(self.ai_craving, "What do you feel like eating?",
+                    "Type a few words, like spicy, healthy, sweet, cheap, fast, breakfast or sushi. Leave it empty to let Sona AI decide.")
+        self.ai_craving.connect("activate", lambda _e: self.ai_suggest())
+        crow.pack_start(clab, False, False, 0)
+        crow.pack_start(self.ai_craving, True, True, 0)
+        box.pack_start(crow, False, False, 0)
+        self.ai_budget_combo, _ = self._combo(box, "Budget:", [b[1] for b in goals_story.BUDGETS],
+                                              "The most the food itself may cost")
+        self.ai_courier_combo, _ = self._combo(
+            box, "Delivered by:", [f"{c['name']}" + (f", ${c['fee']:.2f} extra" if c["fee"] else "") for c in goals_story.AI_COURIERS],
+            "A self-driving robot car, or a faster delivery drone")
+        self.ai_courier_combo.connect("changed", lambda _c: self._section_sound(
+            goals_story.AI_COURIERS[max(0, self.ai_courier_combo.get_active())]["sound"]))
+        self.ai_label = Gtk.Label(label="Sona AI is ready. Type what you feel like, then press Ask Sona AI.",
+                                  xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.ai_label, False, False, 0)
+        self._button_row(box, [
+            ("Ask Sona _AI", "Sona AI picks a meal and tells you why", self.ai_suggest),
+            ("Order what Sona AI picked", "Pay, and a robot car or drone brings it", self.ai_order),
+            ("Surprise me", "Sona AI picks and orders right away", lambda: self.ai_order(surprise=True)),
+            ("Sona AI orders when I am very hungry: on or off", "Let Sona AI feed you by itself", self.ai_auto_toggle),
+        ])
         self._heading(box, "Get a ride with Uber or Lyft:")
         self.ride_combo, _ = self._combo(box, "Ride:", [f"{r['name']}. {r['about']}" for r in rides_food.RIDE_OPTIONS],
                                          "Choose Uber or Lyft and the kind of car")
@@ -8340,24 +9257,108 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         ok, msg, order = rides_food.order_food(self.data, p["id"], row.get_index())
         if not ok:
             return self.say(msg)
+        order["driver"] = random.choice(home_visits.DRIVERS)
+        self.track("food_order")
         if self.snd():
             self.sound.effect_named("phone_dial", 0.5)
             self.sound.later(1500, lambda: self.sound.effect_named("notification", 0.6))
         self.save()
         self.refresh_all()
         self.say(msg)
+        self._food_on_the_way(order, ai=False)
+        return True
+
+    FOOD_STEP_MS = 3500          # 2.33.0: time between "what is happening" lines while food is on the way
+
+    def _food_on_the_way(self, order, ai):
+        """2.33.0: tell the player each step, then ring the doorbell (or hand it over away from home)."""
+        steps = home_visits.food_steps(order, ai=ai, driver=order.get("driver"))
+        for i, line in enumerate(steps):
+            def tell(line=line):
+                if self.snd():
+                    self.sound.effect_named("phone_text", 0.45)
+                self.notify(line, None)
+                self.say(line, urgent=False)
+                return False
+            GLib.timeout_add(self.FOOD_STEP_MS * (i + 1), tell)
 
         def arrive():
-            text = rides_food.deliver(self.data, order)
+            text, sound, eaten = home_visits.food_arrives(self.data, order, self._at_home(), ai=ai)
             if self.snd():
-                self.sound.effect_named("ding", 0.7)
-                self.sound.later(900, lambda: self.sound.effect_named("door_open", 0.6))
-                self.sound.later(2200, lambda: self.sound.effect_named("eat_meal", 0.6))
+                self.sound.effect_named(sound, 0.8)
+                if eaten:
+                    self.sound.later(1500, lambda: self.sound.effect_named("eat_meal", 0.6))
+            self.notify(text, None)
             self.save()
             self.refresh_all()
             self.say(text)
             return False
-        GLib.timeout_add(9000, arrive)
+        GLib.timeout_add(self.FOOD_STEP_MS * (len(steps) + 1), arrive)
+
+    # ---- 2.33.0: Sona AI food delivery ------------------------------------------
+    def _ai_pick(self, craving=None):
+        b = goals_story.BUDGETS[max(0, self.ai_budget_combo.get_active())][2]
+        text = self.ai_craving.get_text() if craving is None else craving
+        return goals_story.ai_pick(rides_food.FOOD_PLACES, text, b, self._daily()["hunger"],
+                                   datetime.datetime.now().hour)
+
+    def ai_suggest(self):
+        p, i, why = self._ai_pick()
+        if p is None:
+            self.ai_pick = None
+            self.ai_label.set_text(why)
+            return self.say(why)
+        courier = goals_story.AI_COURIERS[max(0, self.ai_courier_combo.get_active())]
+        name, price, _f = p["items"][i]
+        self.ai_pick = (p, i)
+        text = (f"Sona AI suggests {name.lower()} from {p['name']}, ${goals_story.ai_total(price, courier['id']):,.2f} "
+                f"by {courier['name'].lower()}. {why} Press Order what Sona AI picked to get it.")
+        self.ai_label.set_text(text)
+        if self.snd():
+            self.sound.effect_named("computer_on", 0.4)
+            self.sound.later(500, lambda: self.sound.effect_named("typing_fast", 0.4))
+        return self.say(text)
+
+    def ai_order(self, surprise=False, auto=False):
+        if surprise or auto or getattr(self, "ai_pick", None) is None:
+            p, i, why = self._ai_pick("" if (surprise or auto) else None)
+        else:
+            (p, i), why = self.ai_pick, ""
+        courier = goals_story.AI_COURIERS[0 if auto else max(0, self.ai_courier_combo.get_active())]
+        ok, msg, order = goals_story.ai_order(self.data, p, i, courier["id"])
+        if not ok:
+            return self.say(msg) if not auto else False
+        self.ai_pick = None
+        if auto:
+            msg = "You are very hungry, so Sona AI ordered for you. " + msg
+        elif why and surprise:
+            msg += " " + why
+        self.track("ai_food")
+        if self.snd():
+            self.sound.effect_named("computer_on", 0.4)
+            self.sound.later(1200, lambda: self.sound.effect_named("notification", 0.6))
+            self.sound.later(5000, lambda: self.sound.effect_named(courier["sound"], 0.55))
+        self.ai_label.set_text(msg)
+        self.save()
+        self.refresh_all()
+        self.notify(msg, None) if auto else self.say(msg)
+        self._food_on_the_way(order, ai=True)
+        return True
+
+    def ai_auto_toggle(self):
+        msg = goals_story.ai_toggle_auto(self.data)
+        self.save()
+        self.say(msg)
+
+    def ai_auto_watch(self):
+        """Every minute: Sona AI orders by itself when you are very hungry, if you turned that on."""
+        try:
+            busy = bool(self.trip) or getattr(self, "task", None) is not None or self._ai_busy_until > time.time()
+            if goals_story.ai_should_auto(self.data, self._daily()["hunger"], busy):
+                if self.ai_order(auto=True):
+                    self._ai_busy_until = time.time() + 600
+        except Exception as e:      # never let the watcher stop the game
+            print("Sona AI auto order:", e, file=sys.stderr)
         return True
 
     def book_ride(self):
@@ -8387,6 +9388,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         ok, msg = rides_food.take_ride(self.data, r["id"], dest, daily_life.COMMUTE_KM.get(dest, 3.0), name)
         if not ok:
             return self.say(msg)
+        self.track("ride")
         if r["id"] == "cab":
             self._play_seq([("taxi_horn", 0), ("taxi_door", 1200), ("seat_belt", 2600)])
         else:
@@ -8433,6 +9435,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             def done():
                 self.data["stats"]["km"] += job["km"]
                 text = rides_food.finish_gig(self.data, job)
+                self.track("gig")
                 if self.snd():
                     self.sound.air_brake()
                     self.sound.later(700, self.sound.cash)
@@ -8808,7 +9811,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         lease_txt = "Apartment lease active" if h.get("apt_rented") else "NO APARTMENT RENTED YET ($350 lease)"
         lock_txt = "Locked (Biometric Fingerprint)" if h.get("locked") else "Unlocked (Fingerprint Verified)"
         fp_txt = "Enrolled" if h.get("fingerprint_enrolled") else "Not enrolled yet"
-        where = f"Inside ({HOME_ROOMS[h.get('room', 0) % len(HOME_ROOMS)]})" if h.get("inside") else "Outside in hallway / porch"
+        where = f"Inside ({self._room()['name']})" if h.get("inside") else "Outside in hallway / porch"
         furn = [it["name"] for it in STORE_ITEMS if it["kind"] == "furniture" and it["id"] in h.get("furniture", [])]
         furn_txt = ", ".join(furn) if furn else "none yet (visit Store)"
         mall_owned = [it["name"] for it in MALL_ITEMS if it["id"] in inv.get("mall_items", [])]
@@ -8958,7 +9961,8 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         def play():
             if not self.snd() or self.trip or start != (h.get("inside"), h.get("room", 0)):
                 return
-            self.sound.scene(ROOM_SOUNDS[start[1]] if start[0]
+            rooms = self._rooms()
+            self.sound.scene(rooms[start[1] % len(rooms)]["sound"] if start[0]
                              else PLACE_SOUNDS.get(self.data["city"], "outdoors"), 0.36, loop=True)
         self.sound.later(delay, play)
 
@@ -8966,16 +9970,38 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         h = self.data["home"]
         if not h.get("inside"):
             return self.say("Unlock and enter your home first to walk through the rooms.")
-        h["room"] = (h.get("room", 0) + 1) % len(HOME_ROOMS)
+        return self.go_to_room((h.get("room", 0) + 1) % len(self._rooms()))
+
+    # ---- 2.33.0: rooms, the front door and friends who visit -------------------
+    def _rooms(self):
+        return home_visits.rooms_for(self._active_home()["id"])
+
+    def _room(self):
+        rooms = self._rooms()
+        return rooms[self.data["home"].get("room", 0) % len(rooms)]
+
+    def _at_home(self):
+        return self._daily()["commute"]["place"] == "home"
+
+    def go_to_room(self, idx):
+        h = self.data["home"]
+        if not h.get("inside") and not (self._at_home() and self._daily()["commute"]["stage"] == "inside"):
+            return self.say("Unlock and enter your home first to walk through the rooms.")
+        rooms = self._rooms()
+        h["inside"] = True
+        h["room"] = idx % len(rooms)
+        room = rooms[h["room"]]
         if self.snd():
             self.room_sound(700)
-            # Soft carpet in the living room, wooden floor in the others.
-            carpet = HOME_ROOMS[h["room"]] == "Living Room"
-            self.sound.two_steps("carpet_step" if carpet else "indoor_step")
-        room = HOME_ROOMS[h["room"]]
+            # Soft carpet in the living room and bedrooms, wooden floor or tile in the others.
+            self.sound.two_steps("carpet_step" if room["kind"] in ("living", "bedroom") else "indoor_step")
         self.save()
         self.refresh_home()
-        self.say(f"Walked into the {room}.")
+        self.refresh_rooms()
+        g = home_visits.guest(self.data)
+        extra = f" {g['name']} is visiting." if g else ""
+        acts = [a[1].lower() for a in home_visits.ROOM_ACTIONS.get(room["kind"], [])]
+        return self.say(f"Walked into the {room['name']}." + (f" You can {', or '.join(acts)}." if acts else "") + extra)
 
     def use_furniture(self, fid):
         h = self.data["home"]
@@ -9220,6 +10246,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         if it["price"] > self.data["money"]:
             return self.say(f"{it['name']} costs {money(it['price'])}. You have {money(self.data['money'])}.")
         self.data["money"] -= it["price"]
+        self.track("buy")
         if it["kind"] == "furniture":
             h["furniture"].append(it["id"])
         elif it["kind"] == "license":
@@ -9450,6 +10477,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         if it["price"] > self.data["money"]:
             return self.say(f"{it['name']} costs {money(it['price'])}. You have {money(self.data['money'])}.")
         self.data["money"] -= it["price"]
+        self.track("buy")
         if it["kind"] in ("grocery", "coffee", "grocery_bundle"):
             home_life.add_to_bags(self.data, it["name"], "grocery")
         if it["kind"] == "grocery":
@@ -9998,6 +11026,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         if p["name"] in self.data["friends"]:
             return self.say(f"You and {p['name']} are already friends!")
         self.data["friends"].append(p["name"])
+        self.track("friend")
         if self.snd():
             self.sound.chime()
         self.save()
@@ -10945,6 +11974,10 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         self.refresh_bank_phone()
         self.refresh_notifications()
         self.refresh_streak()
+        self.refresh_goals()
+        self.refresh_rooms()
+        self.refresh_crafts()
+        self.refresh_bowling()
         self.refresh_pregnancy()
         self.refresh_build()
         self.refresh_pets()
@@ -11155,6 +12188,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         else:
             msg = f"Daily streak started: day 1! You got {money(got['reward'])} for joining today."
         self.notify(msg, "streak_reward")
+        self.track("streak")
         if self.snd():
             self.sound.later(700, self.sound.cash)
         self.save()
@@ -11191,6 +12225,783 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             self.say(f"You already got today's {money(DAILY_STREAK_REWARD)}. Your streak is "
                      f"{self.data['streak'].get('count', 0)} days. Come back tomorrow for more!")
 
+    # ---- 2.34.0: the Craft Center ------------------------------------------------
+    def build_crafts(self):
+        sc_win, box = self._page_box("crafts_title", "crafts_info")
+        self._heading(box, "Crafts you can learn (each has three classes):")
+        self.crafts_list = self._list(box, "Crafts", "Choose a craft, then press Enter or Take the next class", 220,
+                                      self.craft_class)
+        self.crafts_list.connect("row-selected", self._craft_selected)
+        self._button_row(box, [("Take the _next class", "Pay for the next class of the chosen craft and learn it step by step",
+                                self.craft_class)])
+        self._task_area(box, "crafts", "Craft class or project in progress")
+        self._heading(box, "Make something with a craft you learned:")
+        self.craft_projects = self._list(box, "Projects you can make", "Choose a project, then press Enter or Make it", 90,
+                                         self.craft_make)
+        self._button_row(box, [("_Make it", "Buy the materials and make the chosen project step by step", self.craft_make)])
+        self._heading(box, "Your craft shelf:")
+        self.craft_shelf = self._list(box, "Craft shelf", "Everything you made", 110)
+        self._button_row(box, [("Sell everything at the craft _fair", "Sell all your crafts at the craft fair", self.craft_sell)])
+        return sc_win
+
+    def _craft_selected(self, _l, _r):
+        # Filling the list selects a row too; only react to the player choosing another craft.
+        if getattr(self, "_crafts_filling", False):
+            return
+        self._refresh_craft_projects()
+        self._section_sound("class_book")
+
+    def _craft(self):
+        row = self.crafts_list.get_selected_row()
+        return crafts.CRAFTS[row.get_index() if row is not None else 0]
+
+    def refresh_crafts(self):
+        if not hasattr(self, "crafts_title"):
+            return
+        self.crafts_title.set_text(f"Craft Center  -  {money(self.data['money'])}")
+        self.crafts_info.set_text("Take classes with real teachers, make things, and sell them at the craft fair. "
+                                  + crafts.summary(self.data))
+        self._crafts_filling = True
+        try:
+            self._fill_list(self.crafts_list, crafts.craft_rows(self.data))
+        finally:
+            self._crafts_filling = False
+        self._refresh_craft_projects()
+        self._fill_list(self.craft_shelf, crafts.shelf_rows(self.data))
+
+    def _refresh_craft_projects(self):
+        c = self._craft()
+        projects = crafts.project_choices(self.data, c["id"])
+        self._fill_list(self.craft_projects,
+                        [f"{name}: materials ${crafts.MATERIALS[lv]}, sells for ${crafts.SELL_VALUES[lv]}." for lv, name in projects]
+                        or [f"Pass the Beginner {c['name']} class to make your first project."])
+
+    def craft_class(self):
+        if getattr(self, "task", None) is not None:
+            return self.say("Finish what you are doing first, or press Escape to stop it.")
+        c = self._craft()
+        ok, msg, title, steps = crafts.start_class(self.data, c["id"])
+        if not ok:
+            return self.say(msg)
+        if self.snd():
+            self.sound.effect_named("class_bell", 0.5)
+            self.sound.scene("page_college", 0.2, loop=True)
+
+        def done(_t, cid=c["id"]):
+            text = crafts.finish_class(self.data, cid)
+            self.track("craft")
+            if self.snd():
+                self.sound.later(400, self.sound.fanfare)
+            return text
+        self.save()
+        self.refresh_crafts()
+        self._start_task("crafts", daily_life.new_task("crafts", c["id"], title, steps), done, intro=msg)
+        return True
+
+    def craft_make(self):
+        if getattr(self, "task", None) is not None:
+            return self.say("Finish what you are doing first, or press Escape to stop it.")
+        c = self._craft()
+        projects = crafts.project_choices(self.data, c["id"])
+        row = self.craft_projects.get_selected_row()
+        if not projects:
+            return self.say(f"Take the Beginner {c['name']} class first.")
+        lv = projects[row.get_index() if row is not None and row.get_index() < len(projects) else 0][0]
+        ok, msg, title, steps = crafts.start_project(self.data, c["id"], lv)
+        if not ok:
+            return self.say(msg)
+
+        def done(_t, cid=c["id"], lv=lv):
+            text = crafts.finish_project(self.data, cid, lv)
+            self.track("craft")
+            if self.snd():
+                self.sound.later(400, lambda: self.sound.effect_named("chime", 0.6))
+            return text
+        self.save()
+        self.refresh_crafts()
+        self._start_task("crafts", daily_life.new_task("crafts", c["id"], title, steps), done, intro=msg)
+        return True
+
+    def craft_sell(self):
+        ok, msg = crafts.sell_all(self.data)
+        if ok:
+            if self.snd():
+                self.sound.effect_named("mall_crowd", 0.4)
+                self.sound.later(1200, self.sound.cash)
+            self.save()
+            self.refresh_all()
+        return self.say(msg)
+
+    # ---- 2.33.0: Rooms, Front Door and Visitors -------------------------------
+    def build_rooms(self):
+        sc_win, box = self._page_box("rooms_title", "rooms_info")
+        self._heading(box, "Front door:")
+        self.door_label = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.door_label, False, False, 0)
+        self.answer_btn = big_button("_Answer the door (Ctrl+R)", "Open the front door for whoever rang or knocked", self.answer_door)
+        drow = Gtk.Box(spacing=8)
+        drow.pack_start(self.answer_btn, False, False, 0)
+        box.pack_start(drow, False, False, 0)
+        self._heading(box, "Rooms in your home (Enter walks there):")
+        self.rooms_list = self._list(box, "Rooms", "Every room in your home. Press Enter to walk there", 180,
+                                     lambda: self.go_to_room(self.rooms_list.get_selected_row().get_index()))
+        self.room_here = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.room_here, False, False, 0)
+        self.room_actions = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=4, column_spacing=8)
+        box.pack_start(self.room_actions, False, False, 0)
+        self._heading(box, "Invite a friend over:")
+        self.visit_friends = self._list(box, "Your friends", "Choose a friend, then press Enter or Invite over", 110, self.invite_friend)
+        self._button_row(box, [("_Invite over", "Text the chosen friend to come to your home", self.invite_friend)])
+        self._heading(box, "While a friend is over:")
+        self.guest_label = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.guest_label, False, False, 0)
+        self._button_row(box, [(a[1], "Do this with the friend who is visiting", lambda a=a: self.guest_do(a[0]))
+                               for a in home_visits.GUEST_ACTIVITIES] +
+                         [("Say _goodbye", "Walk your friend to the door", self.guest_goodbye)])
+        return sc_win
+
+    def refresh_rooms(self):
+        if not hasattr(self, "rooms_title"):
+            return
+        h = self.data["home"]
+        home = self._active_home()
+        rooms = self._rooms()
+        self.rooms_title.set_text(f"Rooms, Front Door and Visitors  -  {home['name']}")
+        where = f"You are in the {self._room()['name']}." if h.get("inside") else "You are not inside your home."
+        self.rooms_info.set_text(f"{home['name']} has {home_visits.layout_words(home['id'])}. {where}")
+        self.door_label.set_text(home_visits.door_status(self.data))
+        cur = h.get("room", 0) % len(rooms)
+        self._fill_list(self.rooms_list, [r["name"] + (", you are here" if h.get("inside") and i == cur else "")
+                                          for i, r in enumerate(rooms)])
+        room = self._room()
+        acts = home_visits.ROOM_ACTIONS.get(room["kind"], [])
+        self.room_here.set_text(f"Things to do in the {room['name']}:" if acts and h.get("inside") else
+                                "Walk into a bedroom, bathroom or special room to see what you can do there.")
+        want = [a[1] for a in acts] if h.get("inside") else []
+        have = [c.get_child().get_label() for c in self.room_actions.get_children()]
+        if want != have:
+            for c in self.room_actions.get_children():
+                self.room_actions.remove(c)
+            for a in (acts if h.get("inside") else []):
+                self.room_actions.add(big_button(a[1], a[2].split(".")[0], lambda a=a: self.room_do(a[0])))
+            self.room_actions.show_all()
+        self._fill_list(self.visit_friends, list(self.data.get("friends", [])) or ["No friends yet. Make friends on the Friends tab."])
+        g = home_visits.guest(self.data)
+        self.guest_label.set_text(f"{g['name']} is visiting you. Choose something to do together." if g else
+                                  "Nobody is visiting right now.")
+
+    def room_do(self, action_id):
+        ok, msg, sound = home_visits.room_action(self.data, self._room(), action_id)
+        if ok:
+            if sound and self.snd():
+                self.sound.effect_named(sound, 0.7)
+            self.save()
+            self.refresh_all()
+        return self.say(msg)
+
+    def answer_door(self):
+        ok, msg, sounds, what = home_visits.answer_door(self.data, self._at_home())
+        if ok:
+            self._play_seq([(n, i * 1200) for i, n in enumerate(sounds)])
+            if what == "friend":
+                self.track("visit")
+            self.notify(msg, None)
+            self.save()
+            self.refresh_all()
+        return self.say(msg)
+
+    def invite_friend(self):
+        row = self.visit_friends.get_selected_row()
+        friends = self.data.get("friends", [])
+        name = friends[row.get_index()] if (row is not None and row.get_index() < len(friends)) else ""
+        ok, msg = home_visits.can_invite(self.data, name, self._at_home())
+        if not ok:
+            return self.say(msg)
+        home_visits.ensure(self.data)["coming"] = name
+        steps = home_visits.invite_steps(name)
+        self.save()
+        self.refresh_rooms()
+        if self.snd():
+            self.sound.effect_named("phone_text", 0.5)
+        self.say(steps[0])
+        for i, line in enumerate(steps[1:]):
+            def tell(line=line, i=i):
+                if self.snd():
+                    self.sound.effect_named(["phone_text", "phone_text", "car_door_out"][i], 0.5)
+                self.notify(line, None)
+                self.say(line, urgent=False)
+                return False
+            GLib.timeout_add(self.FOOD_STEP_MS * (i + 1), tell)
+        GLib.timeout_add(self.FOOD_STEP_MS * len(steps), lambda: self._friend_at_door(name, False))
+        return True
+
+    def _friend_at_door(self, name, surprise):
+        text, sound = home_visits.friend_knocks(self.data, name, surprise)
+        if self.snd():
+            self.sound.effect_named(sound, 0.8)
+        self.notify(text, None)
+        self.save()
+        self.refresh_all()
+        self.say(text)
+        return False
+
+    def visit_watch(self):
+        """Every minute: now and then a friend drops by when you are at home."""
+        try:
+            if not self.trip:
+                name = home_visits.maybe_surprise(self.data, self._at_home())
+                if name:
+                    self._friend_at_door(name, True)
+        except Exception as e:      # never let the watcher stop the game
+            print("Friend visit:", e, file=sys.stderr)
+        return True
+
+    def guest_do(self, act_id):
+        ok, msg, sound = home_visits.guest_activity(self.data, act_id, self._at_home(), self._rooms())
+        if ok:
+            if sound and self.snd():
+                self.sound.effect_named(sound, 0.6)
+            self.save()
+            self.refresh_all()
+        return self.say(msg)
+
+    def guest_goodbye(self):
+        ok, msg = home_visits.say_goodbye(self.data)
+        if ok:
+            self._play_seq([("door_open", 0), ("car_door_out", 1500), ("door_close", 2600)])
+            self.save()
+            self.refresh_all()
+        return self.say(msg)
+
+    # ---- 2.33.0: Goals, Missions and Story ----------------------------------
+    def track(self, event, n=1):
+        """Count something you did for daily goals, missions, achievements and the story."""
+        msgs = goals_story.record(self.data, event, n)
+        if not msgs:
+            return
+        self.save()
+
+        def tell(i=0):
+            text, sound = msgs[i]
+            self.notify(text, sound)
+            self.say(text, urgent=False)
+            if i + 1 < len(msgs):
+                GLib.timeout_add(2500, lambda: tell(i + 1))
+            if hasattr(self, "goals_title"):
+                self.refresh_goals()
+                self.refresh_topbar()
+            return False
+        GLib.timeout_add(1800, tell)
+
+    def build_goals(self):
+        sc_win, box = self._page_box("goals_title", "goals_info")
+        self._heading(box, "Today's goals (three new ones every day; also on the Daily Goals tab, Ctrl+Shift+G):")
+        self.goals_daily = self._list(box, "Today's goals", "Three goals for today and how far along you are", 90)
+        self._heading(box, "Missions (one at a time):")
+        self.goals_mission_label = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.goals_mission_label, False, False, 0)
+        self.goals_missions = self._list(box, "Missions", "Select a mission and press Enter or Start mission", 150,
+                                         self.goals_start_mission)
+        self._button_row(box, [("Start mission", "Start the selected mission", self.goals_start_mission)])
+        self._heading(box, "Story line: follow a story, or write your own:")
+        self.goals_story_label = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        box.pack_start(self.goals_story_label, False, False, 0)
+        self.goals_choices_box = Gtk.Box(spacing=8)
+        box.pack_start(self.goals_choices_box, False, False, 0)
+        self.goals_stories = self._list(box, "Stories", "Built-in stories, then the ones you wrote. Enter follows the selected story", 130,
+                                        self.goals_follow)
+        self._button_row(box, [
+            ("Follow this story", "Start the selected story from chapter 1", self.goals_follow),
+            ("Where am I in the story?", "Hear the chapter you are on and its goal", lambda: self.say(goals_story.story_status(self.data))),
+            ("Stop the story", "Put the story down", self.goals_stop_story),
+        ])
+        self._heading(box, "Write your own story:")
+        self._button_row(box, [
+            ("New story", "Give a new story a name", self.goals_new_story),
+            ("Add a chapter", "Add a chapter to the selected story you wrote", self.goals_add_chapter),
+            ("Read the story", "Hear every chapter of the selected story you wrote", self.goals_read_story),
+            ("Remove last chapter", "Take the last chapter off the selected story you wrote", self.goals_remove_chapter),
+            ("Delete story", "Delete the selected story you wrote", self.goals_delete_story),
+        ])
+        self._heading(box, "Achievement board:")
+        self.goals_ach = self._list(box, "Achievement board", "Every achievement, unlocked or locked, with its reward", 220)
+        return sc_win
+
+    # ---- 2.37.0: the Bowling Alley ---------------------------------------------------
+    BOWL_SOUNDS = {"strike": "bowl_strike", "many": "bowl_hit_many", "few": "bowl_hit_few", "gutter": "bowl_gutter"}
+    BOWL_ROLL_MS = 2300          # the ball reaches the pins about here in the sounds
+
+    def build_bowling(self):
+        sc_win, box = self._page_box("bowl_title", "bowl_info")
+        self._heading(box, "Bowling lanes:")
+        self.bowl_rival_combo, _ = self._combo(box, "Bowl a_gainst:", ["By myself"] + [n for n, _s in bowling.rivals(self.data)],
+                                               "Bowl by yourself, or against a friend or one of the regulars")
+        self._button_row(box, [
+            ("Bowl a game (N)", f"Pay ${bowling.LANE_FEE} for a lane and start ten frames", self.bowl_start),
+            ("Quit game", "Stop bowling this game", self.bowl_quit),
+            ("Hear the score (R)", "Hear the frame, the pins standing and the score", lambda: self.say(bowling.game_status(self.data)))])
+        self.bowl_status = Gtk.Label(xalign=0, wrap=True, selectable=True)
+        self.bowl_status.get_style_context().add_class("hud")
+        name_widget(self.bowl_status, "Your lane", "The frame, the pins standing and the score")
+        box.pack_start(self.bowl_status, False, False, 0)
+        self._heading(box, "Where to aim (keys 1 to 6):")
+        self._button_row(box, [(f"{i + 1}: {words}", "Aim here", lambda i=i: self.bowl_aim(i))
+                               for i, (words, _x) in enumerate(bowling.AIMS)])
+        self._heading(box, "Roll the ball:")
+        self._button_row(box, [("Soft roll (S)", "Roll gently: it goes where you aim, but hits softly", lambda: self.bowl_roll(0)),
+                               ("Medium roll (M)", "A normal roll", lambda: self.bowl_roll(1)),
+                               ("Hard roll (H)", "Throw hard: more pins fly, but it wanders more", lambda: self.bowl_roll(2))])
+        self.bowl_sheet = self._list(box, "Score sheet", "Every frame you bowled and your total", 150)
+        self._heading(box, "Pro shop:")
+        self._button_row(box, [
+            (f"Buy bowling shoes (${bowling.OWN_SHOES_PRICE})", "Your own shoes: no more rental fee", lambda: self.bowl_shop("shoes")),
+            (f"Buy your own ball (${bowling.OWN_BALL_PRICE})", "A ball drilled for your hand goes where you aim more often",
+             lambda: self.bowl_shop("ball"))])
+        self._heading(box, "Pinball machine (Left and Right arrows flip, Down arrow flips both):")
+        self._button_row(box, [(f"Play pinball (${bowling.PINBALL_PRICE})", "Three balls. Flip the flipper the ball comes to", self.pinball_start),
+                               ("Left flipper", "Flip the left flipper", lambda: self.pinball_flip(0)),
+                               ("Right flipper", "Flip the right flipper", lambda: self.pinball_flip(1)),
+                               ("Both flippers", "Flip both flippers", lambda: self.pinball_flip(2))])
+        self._heading(box, "Laser tag arena (Left arrow, Up arrow and Right arrow fire):")
+        self._button_row(box, [(f"Play laser tag (${bowling.LASER_PRICE})", "Ten rounds in the dark. Listen and fire that way", self.laser_start),
+                               ("Fire left", "Fire your blaster to the left", lambda: self.laser_fire(0)),
+                               ("Fire ahead", "Fire straight ahead", lambda: self.laser_fire(1)),
+                               ("Fire right", "Fire to the right", lambda: self.laser_fire(2))])
+        self._heading(box, "Karaoke night:")
+        self.karaoke_combo, _ = self._combo(box, "S_ong:", [f"{n} ({k})" for n, k in bowling.SONGS], "Choose a song to sing")
+        self._button_row(box, [(f"Sing karaoke (${bowling.KARAOKE_PRICE})", "Take the stage and sing the song step by step",
+                                self.karaoke_start)])
+        self._task_area(box, "bowling", "Karaoke in progress")
+        self._heading(box, "Snack bar:")
+        self.snack_list = self._list(box, "Snack bar", "Choose a snack, then press Enter or Buy", 150, self.snack_buy)
+        self._button_row(box, [("Buy", "Buy the chosen snack", self.snack_buy)])
+        self.connect("key-press-event", self._bowl_key)
+        return sc_win
+
+    def refresh_bowling(self):
+        if not hasattr(self, "bowl_title"):
+            return
+        b = bowling.ensure(self.data)
+        self.bowl_title.set_text(f"Bowling Alley  -  {money(self.data['money'])}")
+        self.bowl_info.set_text("Twelve lanes, a pinball machine, a laser tag arena, karaoke on the little stage and a snack bar. "
+                                + bowling.summary(self.data)
+                                + f" Pinball high score: {b['pinball_best']:,}. Laser tag best: {b['laser_best']} tags.")
+        self.bowl_status.set_text(bowling.game_status(self.data) + f" Aiming at {getattr(self, '_bowl_aim', bowling.POCKET) + 1}.")
+        self._fill_list(self.bowl_sheet, bowling.score_rows(self.data) or ["No game yet."])
+        self._fill_list(self.snack_list, bowling.snack_rows())
+        names = ["By myself"] + [n for n, _s in bowling.rivals(self.data)]
+        model = self.bowl_rival_combo.get_model()
+        if model is not None and len(model) != len(names):
+            act = max(0, self.bowl_rival_combo.get_active())
+            self.bowl_rival_combo.remove_all()
+            for n in names:
+                self.bowl_rival_combo.append_text(n)
+            self.bowl_rival_combo.set_active(min(act, len(names) - 1))
+
+    def _on_bowling_tab(self):
+        return self.notebook.get_current_page() == self.notebook.page_num(self.pages["bowling"])
+
+    def _bowl_key(self, _w, ev):
+        if not self._on_bowling_tab() or ev.state & (Gdk.ModifierType.MOD1_MASK | Gdk.ModifierType.CONTROL_MASK):
+            return False
+        if self._task_owns_keys() or isinstance(self.get_focus(), Gtk.Entry):
+            return False
+        k = Gdk.keyval_to_lower(ev.keyval)
+        b = bowling.ensure(self.data)
+        if b["pinball"] and k in (Gdk.KEY_Left, Gdk.KEY_Right, Gdk.KEY_Down):
+            self.pinball_flip({Gdk.KEY_Left: 0, Gdk.KEY_Right: 1, Gdk.KEY_Down: 2}[k])
+            return True
+        if b["laser"] and k in (Gdk.KEY_Left, Gdk.KEY_Up, Gdk.KEY_Right):
+            self.laser_fire({Gdk.KEY_Left: 0, Gdk.KEY_Up: 1, Gdk.KEY_Right: 2}[k])
+            return True
+        digits = {getattr(Gdk, f"KEY_{n}"): n - 1 for n in range(1, 7)}
+        digits.update({getattr(Gdk, f"KEY_KP_{n}"): n - 1 for n in range(1, 7)})
+        if b["game"] and k in digits:
+            self.bowl_aim(digits[k])
+            return True
+        if b["game"] and k in (Gdk.KEY_s, Gdk.KEY_m, Gdk.KEY_h):
+            self.bowl_roll({Gdk.KEY_s: 0, Gdk.KEY_m: 1, Gdk.KEY_h: 2}[k])
+            return True
+        if k == Gdk.KEY_n and not b["game"]:
+            self.bowl_start()
+            return True
+        if k == Gdk.KEY_r and b["game"]:
+            self.say(bowling.game_status(self.data))
+            return True
+        return False
+
+    def bowl_start(self):
+        i = self.bowl_rival_combo.get_active()
+        rivals = bowling.rivals(self.data)
+        rival = rivals[i - 1] if 0 < i <= len(rivals) else None
+        ok, msg = bowling.start_game(self.data, rival)
+        if ok:
+            self._bowl_aim = bowling.POCKET
+            self._bowl_busy = False
+            if self.snd():
+                self.sound.effect_named("register_beep", 0.5)
+            self.save()
+            self.refresh_bowling()
+            self.refresh_topbar()
+        return self.say(msg)
+
+    def bowl_quit(self):
+        ok, msg = bowling.quit_game(self.data)
+        if ok:
+            self.save()
+            self.refresh_bowling()
+        return self.say(msg)
+
+    def bowl_aim(self, i):
+        self._bowl_aim = i
+        if self.snd():
+            self.sound.effect_named("menu_click", 0.4, pan=max(-1.0, min(1.0, bowling.AIMS[i][1] / 1.5)))
+        self.refresh_bowling()
+        return self.say(f"Aim {i + 1}: {bowling.AIMS[i][0]}.")
+
+    def bowl_roll(self, power):
+        if getattr(self, "_bowl_busy", False):
+            return self.say("The ball is still rolling.")
+        if not bowling.ensure(self.data)["game"]:
+            return self.say("Start a game first: press Bowl a game.")
+        aim = getattr(self, "_bowl_aim", bowling.POCKET)
+        ok, msg, info = bowling.roll(self.data, aim, power)
+        if not ok:
+            return self.say(msg)
+        self._bowl_busy = True
+        self.save()
+        if self.snd():
+            self.sound.effect_named(self.BOWL_SOUNDS[info["sound"]], 0.8,
+                                    pan=max(-1.0, min(1.0, bowling.AIMS[aim][1] / 2)))
+            if info["cheer"]:
+                self.sound.later(self.BOWL_ROLL_MS + 700, lambda: self.sound.effect_named("bowl_cheer", 0.5))
+        self.say(f"You roll the ball {bowling.POWERS[power][0].lower()}ly toward {bowling.AIMS[aim][0].lower()}.", urgent=False)
+
+        def land():
+            self._bowl_busy = False
+            if info.get("over"):
+                self.track("bowl")
+            st = bowling.ensure(self.data)["game"]
+            if st:
+                self._bowl_aim = bowling.best_aim(st["standing"], len(st["standing"]) == 10)
+            self.refresh_bowling()
+            self.refresh_topbar()
+            self.say(msg)
+        self._later(self.BOWL_ROLL_MS if self.snd() else 50, land)
+        return True
+
+    def bowl_shop(self, what):
+        ok, msg = bowling.buy_pro_shop(self.data, what)
+        if ok:
+            if self.snd():
+                self.sound.effect_named("shopping_bag", 0.6)
+            self.save()
+            self.refresh_bowling()
+            self.refresh_topbar()
+        return self.say(msg)
+
+    def _bowl_scene(self):
+        if self.snd() and self._on_bowling_tab():
+            self.sound.scene("page_bowling", 0.24, loop=True)
+
+    def pinball_start(self):
+        if bowling.ensure(self.data)["laser"]:
+            return self.say("Finish your laser tag game first.")
+        ok, msg = bowling.start_pinball(self.data)
+        if ok:
+            if self.snd():
+                self.sound.effect_named("arcade_coin", 0.6)
+                self.sound.scene("pinball_play", 0.3, loop=True)
+            self.save()
+            self.refresh_bowling()
+        return self.say(msg)
+
+    def pinball_flip(self, choice):
+        ok, msg, info = bowling.flip(self.data, choice)
+        if not ok:
+            return self.say(msg)
+        if self.snd():
+            self.sound.effect_named("arcade_hit" if info.get("hit") else "arcade_miss", 0.6, pan=(-0.6, 0.6, 0.0)[choice])
+            if info.get("replay"):
+                self.sound.later(500, lambda: self.sound.effect_named("pinball_freegame", 0.8))
+        if info.get("over"):
+            self._bowl_scene()
+        self.save()
+        self.refresh_bowling()
+        return self.say(msg)
+
+    def laser_start(self):
+        if bowling.ensure(self.data)["pinball"]:
+            return self.say("Finish your pinball game first.")
+        ok, msg = bowling.start_laser(self.data)
+        if ok:
+            self.save()
+            self.refresh_bowling()
+            self._laser_cue()
+        return self.say(msg)
+
+    def _laser_cue(self):
+        lz = bowling.ensure(self.data)["laser"]
+        if lz and self.snd():
+            pan = (-0.9, 0.0, 0.9)[lz["spot"]]
+            self.sound.later(400, lambda: self.sound.effect_named("footstep_3", 0.7, pan=pan))
+            self.sound.later(800, lambda: self.sound.effect_named("footstep_4", 0.7, pan=pan))
+
+    def laser_fire(self, choice):
+        ok, msg, info = bowling.fire(self.data, choice)
+        if not ok:
+            return self.say(msg)
+        if self.snd():
+            pan = (-0.8, 0.0, 0.8)[choice]
+            self.sound.effect_named("laser_blast", 0.7, pan=pan)
+            if info.get("tag"):
+                self.sound.later(350, lambda: self.sound.effect_named("arcade_hit", 0.6, pan=pan))
+            if info.get("hit"):
+                self.sound.later(450, lambda: self.sound.effect_named("laser_blast_2", 0.7))
+            if info.get("won"):
+                self.sound.later(900, self.sound.fanfare)
+        self.save()
+        self.refresh_bowling()
+        self.say(msg)
+        self._laser_cue()
+        return True
+
+    def karaoke_start(self):
+        if getattr(self, "task", None) is not None:
+            return self.say("Finish what you are doing first, or press Escape to stop it.")
+        idx = max(0, self.karaoke_combo.get_active())
+        ok, msg, title, steps = bowling.start_karaoke(self.data, idx)
+        if not ok:
+            return self.say(msg)
+        if self.snd():
+            self.sound.effect_named("bar_crowd", 0.4)
+
+        def done(_t, idx=idx):
+            text = bowling.finish_karaoke(self.data, idx)
+            self.refresh_bowling()
+            return text
+        self.save()
+        self.refresh_bowling()
+        self._start_task("bowling", daily_life.new_task("bowling", "karaoke", title, steps), done, intro=msg)
+        return True
+
+    def snack_buy(self):
+        row = self.snack_list.get_selected_row()
+        if row is None:
+            return self.say("Choose something from the snack bar first.")
+        ok, msg, sound = bowling.buy_snack(self.data, row.get_index(), self._daily())
+        if ok:
+            if self.snd() and sound:
+                self.sound.effect_named(sound, 0.6)
+            self.save()
+            self.refresh_bowling()
+            self.refresh_topbar()
+        return self.say(msg)
+
+    # ---- 2.36.0: Daily Goals, Daily Missions and Daily Achievements tabs ---------
+    def build_daily_goals(self):
+        sc_win, box = self._page_box("dgoals_title", "dgoals_info")
+        self._heading(box, "Today's goals:")
+        self.dgoals_list = self._list(box, "Today's goals", "Three goals for today and how far along you are", 90)
+        self._button_row(box, [("Hear today's goals", "Read every goal for today out loud",
+                                lambda: self.say(" ".join(t for t, _d in goals_story.daily_rows(self.data))))])
+        self._heading(box, "The last 7 days:")
+        self.dgoals_hist = self._list(box, "The last 7 days", "Goals, daily missions and daily achievements done each day", 150)
+        return sc_win
+
+    def build_must_do(self):
+        """2.38.0: Must Do Today, the everyday things you must do each day."""
+        sc_win, box = self._page_box("must_title", "must_info")
+        self._heading(box, "Things you must do today (the same list every day):")
+        self.must_list = self._list(box, "Must Do Today", "Everyday things you must do today and which are done", 150)
+        self._button_row(box, [("Hear what is left", "Say what you still have to do today",
+                                lambda: self.say(goals_story.must_left_words(self.data))),
+                               ("Hear the whole list", "Read every thing on today's Must Do list out loud",
+                                lambda: self.say(" ".join(goals_story.must_rows(self.data))))])
+        return sc_win
+
+    def build_daily_missions(self):
+        sc_win, box = self._page_box("dmissions_title", "dmissions_info")
+        self._heading(box, "Today's missions (all three run at once):")
+        self.dmissions_list = self._list(box, "Today's missions", "Three missions for today and how far along you are", 120)
+        self._button_row(box, [("Hear today's missions", "Read every mission for today out loud",
+                                lambda: self.say(" ".join(goals_story.daily_mission_rows(self.data))))])
+        return sc_win
+
+    def build_daily_ach(self):
+        sc_win, box = self._page_box("dach_title", "dach_info")
+        self._heading(box, "Today's achievements:")
+        self.dach_list = self._list(box, "Today's achievements", "Four achievements to earn today", 120)
+        self._button_row(box, [("Hear today's achievements", "Read every achievement for today out loud",
+                                lambda: self.say(" ".join(goals_story.daily_ach_rows(self.data))))])
+        return sc_win
+
+    def refresh_daily_tabs(self):
+        if not hasattr(self, "dach_title"):
+            return
+        cash = money(self.data["money"])
+        self.dgoals_title.set_text(f"Daily Goals  -  {cash}")
+        self.dgoals_info.set_text(goals_story.daily_goals_info(self.data))
+        self._fill_list(self.dgoals_list, [t for t, _d in goals_story.daily_rows(self.data)])
+        self._fill_list(self.dgoals_hist, goals_story.history_rows(self.data))
+        if hasattr(self, "must_title"):
+            self.must_title.set_text(f"Must Do Today  -  {cash}")
+            self.must_info.set_text(goals_story.must_info(self.data))
+            self._fill_list(self.must_list, goals_story.must_rows(self.data))
+        self.dmissions_title.set_text(f"Daily Missions  -  {cash}")
+        self.dmissions_info.set_text(goals_story.daily_missions_info(self.data))
+        self._fill_list(self.dmissions_list, goals_story.daily_mission_rows(self.data))
+        self.dach_title.set_text(f"Daily Achievements  -  {cash}")
+        self.dach_info.set_text(goals_story.daily_ach_info(self.data))
+        self._fill_list(self.dach_list, goals_story.daily_ach_rows(self.data))
+
+    def refresh_goals(self):
+        self.refresh_daily_tabs()
+        if not hasattr(self, "goals_title"):
+            return
+        goals_story.check_achievements(self.data)
+        g = goals_story.ensure(self.data)
+        self.goals_title.set_text(f"Goals, Missions and Story  -  {money(self.data['money'])}")
+        self.goals_info.set_text(goals_story.summary(self.data))
+        self._fill_list(self.goals_daily, [t for t, _d in goals_story.daily_rows(self.data)])
+        self.goals_mission_label.set_text(goals_story.mission_status(self.data))
+        self._fill_list(self.goals_missions, goals_story.mission_rows(self.data))
+        self.goals_story_label.set_text(goals_story.story_status(self.data))
+        self._story_rows = goals_story.story_list(self.data)
+        self._fill_list(self.goals_stories, [t for _k, _i, t in self._story_rows])
+        self._fill_list(self.goals_ach, goals_story.achievement_rows(self.data))
+        choices = goals_story.story_choices(self.data)
+        if [b.get_label() for b in self.goals_choices_box.get_children()] != choices:
+            for c in self.goals_choices_box.get_children():
+                self.goals_choices_box.remove(c)
+            for i, words in enumerate(choices):
+                self.goals_choices_box.pack_start(
+                    big_button(words, "Choose what happens next in the story", lambda i=i: self.goals_choose(i)), False, False, 0)
+            self.goals_choices_box.show_all()
+        _ = g
+
+    def _goals_done(self, ok, msg, sound="page_turn"):
+        if ok:
+            self.save()
+            if self.snd() and sound:
+                self.sound.effect_named(sound, 0.6)
+        self.refresh_goals()
+        return self.say(msg)
+
+    def goals_start_mission(self):
+        row = self.goals_missions.get_selected_row()
+        if row is None:
+            return self.say("Choose a mission first.")
+        ok, msg = goals_story.start_mission(self.data, row.get_index())
+        return self._goals_done(ok, msg, "notification")
+
+    def _selected_story(self):
+        row = self.goals_stories.get_selected_row()
+        rows = getattr(self, "_story_rows", [])
+        if row is None or row.get_index() >= len(rows):
+            return None
+        return rows[row.get_index()]
+
+    def _selected_own_story(self):
+        s = self._selected_story()
+        if s is None or s[0] != "own":
+            self.say("Select one of your own stories in the Stories list first. Your stories are after the built-in ones.")
+            return None
+        return s[1]
+
+    def goals_follow(self):
+        s = self._selected_story()
+        if s is None:
+            return self.say("Choose a story first.")
+        ok, msg = goals_story.start_story(self.data, s[0], s[1])
+        return self._goals_done(ok, msg)
+
+    def goals_choose(self, i):
+        ok, msg = goals_story.choose(self.data, i)
+        return self._goals_done(ok, msg)
+
+    def goals_stop_story(self):
+        ok, msg = goals_story.stop_story(self.data)
+        return self._goals_done(ok, msg, None)
+
+    def goals_new_story(self):
+        name = self._ask_text("New story", "What is the name of your story?")
+        if name is None:
+            return False
+        ok, msg, s = goals_story.new_story(self.data, name)
+        self._goals_done(ok, msg, "class_writing")
+        if ok:
+            idx = next(n for n, r in enumerate(self._story_rows) if r[1] == s["id"])
+            self.goals_stories.select_row(self.goals_stories.get_row_at_index(idx))
+            self.goals_add_chapter()
+        return ok
+
+    def goals_add_chapter(self):
+        sid = self._selected_own_story()
+        if sid is None:
+            return False
+        dlg = Gtk.Dialog(title="Add a chapter", transient_for=self, modal=True)
+        dlg.add_button("_Cancel", Gtk.ResponseType.CANCEL)
+        dlg.add_button("_Add chapter", Gtk.ResponseType.OK)
+        area = dlg.get_content_area()
+        area.set_spacing(8)
+        area.set_border_width(12)
+
+        def field(label, widget):
+            lab = Gtk.Label.new_with_mnemonic(label)
+            lab.set_xalign(0)
+            lab.set_mnemonic_widget(widget)
+            name_widget(widget, label.replace("_", ""))
+            area.pack_start(lab, False, False, 0)
+            area.pack_start(widget, False, False, 0)
+        title = Gtk.Entry(activates_default=False)
+        field("Chapter _title:", title)
+        text = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD, accepts_tab=False)
+        text.set_size_request(420, 120)
+        field("_What happens in this chapter:", text)
+        goal = Gtk.ComboBoxText()
+        for e in goals_story.STORY_GOAL_EVENTS:
+            goal.append_text(goals_story.EVENT_BY_ID[e][1])
+        goal.set_active(0)
+        field("_Goal to finish the chapter:", goal)
+        count = Gtk.SpinButton.new_with_range(1, 20, 1)
+        field("_How many times:", count)
+        dlg.show_all()
+        title.grab_focus()
+        self.say("Add a chapter. Type the chapter title, then Tab to what happens, the goal and how many times.")
+        ok = dlg.run() == Gtk.ResponseType.OK
+        buf = text.get_buffer()
+        vals = (title.get_text(), buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False),
+                goals_story.STORY_GOAL_EVENTS[max(0, goal.get_active())], count.get_value_as_int())
+        dlg.destroy()
+        if not ok:
+            return False
+        ok, msg = goals_story.add_chapter(self.data, sid, *vals)
+        return self._goals_done(ok, msg, "class_writing")
+
+    def goals_read_story(self):
+        sid = self._selected_own_story()
+        if sid is None:
+            return False
+        return self.say(goals_story.own_story_text(self.data, sid))
+
+    def goals_remove_chapter(self):
+        sid = self._selected_own_story()
+        if sid is None:
+            return False
+        ok, msg = goals_story.remove_last_chapter(self.data, sid)
+        return self._goals_done(ok, msg, None)
+
+    def goals_delete_story(self):
+        sid = self._selected_own_story()
+        if sid is None:
+            return False
+        name = next(s["name"] for s in self.data["goals"]["my_stories"] if s["id"] == sid)
+        if self._ask_text("Delete story", f"Type yes to delete your story {name} for good.") != "yes":
+            return self.say("Nothing deleted.")
+        ok, msg = goals_story.delete_story(self.data, sid)
+        return self._goals_done(ok, msg, None)
+
     # ---- Friends: requests and everyone who joined --------------------------
     def check_new_players(self):
         roster = self._roster()
@@ -11206,6 +13017,8 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
                 continue
             self.data["seen_players"].append(p["name"])
             self.notify(f"{p['name']} joined Open World in {p['city']}!", "notification")
+            if self.is_server_player(p["name"]):
+                continue        # 2.30.0: a real player on your server sends their own friend requests
             if p["name"] not in self.data["friends"] and p["name"] not in fr["received"]:
                 fr["received"].append(p["name"])
                 self.notify(f"{p['name']} sent you a friend request. Accept it on the Friends tab (Alt+F).",
@@ -11214,7 +13027,8 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
     def finish_pending_requests(self):
         """Requests you sent before closing the game were answered while you were away."""
         for name in list(self.data["friend_requests"].get("sent", [])):
-            self.accept_sent_request(name, quiet=True)
+            if not self.is_server_player(name):     # 2.30.0: real players answer for themselves
+                self.accept_sent_request(name, quiet=True)
 
     def send_friend_request(self):
         p = self._selected_player()
@@ -11233,6 +13047,8 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         self.save()
         self.refresh_friends()
         self.say(f"Friend request sent to {name}. You will get a notification when they answer.")
+        if self.is_server_player(name):
+            return self.server_friend(name, "request")
         GLib.timeout_add(4000 + random.randint(0, 3000), lambda: self.accept_sent_request(name) and False)
 
     def accept_sent_request(self, name, quiet=False):
@@ -11242,6 +13058,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         fr["sent"].remove(name)
         if name not in self.data["friends"]:
             self.data["friends"].append(name)
+            self.track("friend")
         self.notify(f"{name} accepted your friend request! You are now friends.", None if quiet else "friend_accept")
         self.save()
         self.refresh_friends()
@@ -11260,6 +13077,9 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         fr["received"].remove(p["name"])
         if p["name"] not in self.data["friends"]:
             self.data["friends"].append(p["name"])
+            self.track("friend")
+        if self.is_server_player(p["name"]):
+            self.server_friend(p["name"], "accept")
         if self.snd():
             self.sound.effect_named("friend_accept", 0.7)
         add_notification(self.data, f"You accepted {p['name']}'s friend request.")
@@ -11274,6 +13094,8 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         if p is None or p["name"] not in fr["received"]:
             return self.say("Select a player who sent you a friend request first.")
         fr["received"].remove(p["name"])
+        if self.is_server_player(p["name"]):
+            self.server_friend(p["name"], "decline")
         self.save()
         self.refresh_friends()
         self.say(f"You declined {p['name']}'s friend request.")
@@ -12723,6 +14545,15 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         if k == Gdk.KEY_F2 or (ctrl and k in (Gdk.KEY_t, Gdk.KEY_T)):
             self.say_clock()
             return True
+        shift = bool(ev.state & Gdk.ModifierType.SHIFT_MASK)
+        if ctrl and shift and k in (Gdk.KEY_g, Gdk.KEY_G, Gdk.KEY_m, Gdk.KEY_M, Gdk.KEY_a, Gdk.KEY_A, Gdk.KEY_b, Gdk.KEY_B,
+                                    Gdk.KEY_d, Gdk.KEY_D):
+            # 2.36.0: Ctrl+Shift+G Daily Goals, Ctrl+Shift+M Daily Missions, Ctrl+Shift+A Daily Achievements
+            # 2.37.0: Ctrl+Shift+B Bowling Alley; 2.38.0: Ctrl+Shift+D Must Do Today
+            tab = {"g": "dailygoals", "m": "dailymissions", "a": "dailyach",
+                   "b": "bowling", "d": "mustdo"}[Gdk.keyval_name(Gdk.keyval_to_lower(k))]
+            self.notebook.set_current_page(self.notebook.page_num(self.pages[tab]))
+            return True
         if ctrl and k in (Gdk.KEY_o, Gdk.KEY_O):
             self.notebook.set_current_page(self.notebook.page_num(self.pages["office"]))
             return True
@@ -12762,6 +14593,22 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             return True
         if ctrl and k in (Gdk.KEY_p, Gdk.KEY_P):
             self.open_home_sub(2)
+            return True
+        if ctrl and k in (Gdk.KEY_h, Gdk.KEY_H):
+            self.notebook.set_current_page(self.notebook.page_num(self.pages["server"]))
+            return True
+        if ctrl and k in (Gdk.KEY_r, Gdk.KEY_R):
+            # 2.33.0: Ctrl+R answers the door when someone is there, or opens Rooms and Visitors.
+            if home_visits.at_door(self.data):
+                self.answer_door()
+            else:
+                self.notebook.set_current_page(self.notebook.page_num(self.pages["rooms"]))
+            return True
+        if ctrl and k in (Gdk.KEY_i, Gdk.KEY_I) and not isinstance(self.get_focus(), Gtk.Entry):
+            self.notebook.set_current_page(self.notebook.page_num(self.pages["crafts"]))
+            return True
+        if ctrl and k in (Gdk.KEY_d, Gdk.KEY_D):
+            self.notebook.set_current_page(self.notebook.page_num(self.pages["goals"]))
             return True
         if ctrl and k in (Gdk.KEY_f, Gdk.KEY_F):
             self.notebook.set_current_page(self.notebook.page_num(self.pages["friends"]))
@@ -13253,6 +15100,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             self.trip = None
             self.sound.silence()
             text = rides_food.finish_gig(self.data, job, t.fines)
+            self.track("gig")
             if t.fines:
                 text += f" Fines {money(t.fines)}."
             if self.data["settings"]["sounds"]:
@@ -13262,6 +15110,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
             self.refresh_all()
             self.say(text)
             return
+        self.track("trip")
         if job.get("commute"):
             self.data["fuel"] = t.fuel
             self.data["damage"] = min(100, self.data["damage"] + t.damage_truck)
@@ -13354,6 +15203,7 @@ class TruckWindow(CafeMarketPages, MorePages, HomeLifePages, FamilyWorkPages, Da
         self.say(" ".join(lines))
 
     def on_destroy(self, *_):
+        self.server_shutdown()
         if hasattr(self, "music"):
             self.music.stop()
         if hasattr(self, "greeter"):

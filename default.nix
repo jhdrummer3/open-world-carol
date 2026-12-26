@@ -3,7 +3,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "open-world";
-  version = "2.29.5";
+  version = "2.38.0";
   format = "other";
   src = ./.;
 
@@ -39,9 +39,17 @@ pkgs.python3Packages.buildPythonApplication {
     install -Dm644 market.py $out/share/open-world/market.py
     install -Dm644 gas_station.py $out/share/open-world/gas_station.py
     install -Dm644 vape_shop.py $out/share/open-world/vape_shop.py
+    install -Dm644 goals_story.py $out/share/open-world/goals_story.py
+    install -Dm644 home_visits.py $out/share/open-world/home_visits.py
+    install -Dm644 crafts.py $out/share/open-world/crafts.py
+    install -Dm644 bowling.py $out/share/open-world/bowling.py
     install -Dm644 cafe_market.py $out/share/open-world/cafe_market.py
     install -Dm644 cleaning_jobs.py $out/share/open-world/cleaning_jobs.py
     install -Dm644 shop_jobs.py $out/share/open-world/shop_jobs.py
+    install -Dm644 ow_net.py $out/share/open-world/ow_net.py
+    install -Dm644 ow_apps.py $out/share/open-world/ow_apps.py
+    install -Dm755 ow_server.py $out/bin/open-world-server
+    install -Dm644 ow_server.py $out/share/open-world/ow_server.py
     install -Dm755 open_world.py $out/bin/open-world
     install -Dm644 open-world.desktop $out/share/applications/open-world.desktop
     cp -r sounds/. $out/share/open-world/sounds/
